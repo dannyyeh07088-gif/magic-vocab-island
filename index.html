@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="魔法單字記憶島" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#38BDF8" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <title>魔法單字記憶島 - 兒童遺忘曲線英文背誦 App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="pb-24">
+  <div class="max-w-3xl mx-auto px-3 sm:px-6 pt-3 sm:pt-5">
+    <!-- Top Header -->
+    <header class="flex flex-wrap items-center justify-between gap-2 bg-white border-2 border-amber-300 rounded-3xl px-4 py-3 shadow-md mb-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="text-2xl sm:text-3xl shrink-0" aria-hidden="true">🌴</span>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-xl font-black text-slate-800 truncate">魔法單字記憶島</h1>
+          <p class="text-[11px] sm:text-xs font-bold text-amber-700 truncate">350 單字・進階遺忘曲線 SRS</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button type="button" data-action="quickSave" class="jelly-btn bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs px-2.5 sm:px-3 py-2 rounded-2xl border-b-4 border-emerald-700 shadow-sm">
+          💾 一鍵存檔
+        </button>
+        <button type="button" data-action="openQuickRestore" class="jelly-btn bg-sky-100 hover:bg-sky-200 text-sky-900 font-black text-xs px-2.5 sm:px-3 py-2 rounded-2xl border-2 border-sky-300 shadow-sm">
+          📂 還原進度
+        </button>
+        <button type="button" data-action="openMathGate" class="jelly-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm px-3 py-2 rounded-2xl border-2 border-slate-300 shadow-sm">
+          ⚙️ 家長專區
+        </button>
+      </div>
+    </header>
+
+    <!-- Toast / Status Banner -->
+    <div id="toast-banner" role="status" aria-live="polite" class="hidden mb-3 bg-emerald-50 border-2 border-emerald-300 text-emerald-900 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold flex items-center justify-between gap-2 shadow-sm">
+      <span id="toast-banner-text"></span>
+      <button type="button" data-action="closeToast" class="jelly-btn text-emerald-700 font-black px-2">✕</button>
+    </div>
+
+    <!-- Category Bar & Round Progress -->
+    <section class="bg-white border-2 border-sky-200 rounded-3xl p-3 sm:p-4 shadow-sm mb-3.5 space-y-2.5">
+      <div class="flex items-center justify-between text-xs font-extrabold text-slate-500 px-1">
+        <span>📅 選擇進度週次（左右滑動可選 12/11、12/16、🔥 魔王字與各週）</span>
+        <span id="selected-week-summary" class="text-sky-700">全部單字 (350 字)</span>
+      </div>
+      <div id="category-bar" class="week-scroll flex items-center gap-2 overflow-x-auto pb-1.5"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+        <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold text-slate-600">
+          <span id="round-progress-text" class="bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full text-xs font-black">本輪進度：0 / 20</span>
+          <span id="total-due-text" class="text-xs font-bold text-slate-500">總待複習：0 字</span>
+          <span id="current-box-badge" class="bg-sky-100 text-sky-800 px-2.5 py-0.5 rounded-full text-xs font-black">記憶箱 Lv.0</span>
+        </div>
+
+        <button type="button" id="btn-toggle-mode" data-action="toggleMode" class="jelly-btn bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-extrabold text-xs sm:text-sm px-3 py-1.5 rounded-2xl border-2 border-indigo-200">
+          👀 看英文想圖片
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Stage -->
+    <main id="card-stage" class="w-full">
+      <!-- STAGE 1: FLIP CARD FRONT (Lv.0, Lv.1, Lv.5 Maintenance, Filler) -->
+      <div id="stage-front" class="card-animate hidden bg-white border-4 border-amber-400 rounded-3xl shadow-xl p-5 sm:p-7 min-h-[320px] flex flex-col items-center justify-between gap-4">
+        <div class="w-full flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span id="front-cat-tag" class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full font-extrabold">12/7</span>
+            <span id="front-special-badge" class="hidden px-2.5 py-1 rounded-full text-xs font-black"></span>
+          </div>
+          <span class="text-slate-400">第 1 頁：想一想意思</span>
+        </div>
+
+        <div id="front-prompt-box" class="w-full bg-amber-50 border-2 border-amber-300 rounded-3xl px-4 py-6 text-center shadow-inner">
+          <div id="front-prompt-label" class="text-xs sm:text-sm font-extrabold text-amber-800 mb-2">請唸出這個英文單字，並想一想它的樣子：</div>
+          <div id="front-main-text" class="text-3xl sm:text-5xl font-black tracking-wide text-slate-900 break-words">birthday</div>
+          <div id="front-picture-preview" class="hidden my-2 flex items-center justify-center"></div>
+          <div id="front-syllable-wrap" class="mt-3 inline-flex items-center justify-center bg-white border-2 border-amber-300 rounded-2xl px-4 py-1.5 shadow-sm">
+            <span class="text-xs font-extrabold text-amber-700 mr-1.5">音節：</span>
+            <span id="front-syllable-text" class="text-lg sm:text-2xl font-black tracking-wider text-indigo-700">bir-th-day</span>
+          </div>
+        </div>
+
+        <div class="w-full flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div class="flex items-center gap-2.5 w-full sm:w-auto justify-center">
+            <button type="button" data-action="speakWordNormal" class="jelly-btn flex-1 sm:flex-initial bg-sky-500 hover:bg-sky-600 text-white font-black text-base px-5 py-3.5 rounded-2xl border-b-4 border-sky-700 shadow">
+              🔊 聽發音
+            </button>
+            <button type="button" data-action="speakWordSlow" class="jelly-btn flex-1 sm:flex-initial bg-teal-500 hover:bg-teal-600 text-white font-black text-base px-4 py-3.5 rounded-2xl border-b-4 border-teal-700 shadow">
+              🐢 慢速
+            </button>
+          </div>
+          <button type="button" data-action="flipCard" class="jelly-btn w-full sm:w-auto min-w-[200px] bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-white font-black text-lg px-7 py-3.5 rounded-3xl border-b-4 border-orange-700 shadow-lg">
+            👀 看答案與圖卡
+          </button>
+        </div>
+      </div>
+
+      <!-- STAGE 2: FLIP CARD BACK (Centered Rating Buttons + Anti-Spam Lock) -->
+      <div id="stage-back" class="card-animate hidden bg-gradient-to-b from-white to-sky-50 border-4 border-sky-400 rounded-3xl shadow-xl p-4 sm:p-6 flex flex-col items-center justify-center gap-3.5">
+        <div class="w-full max-w-md bg-white border-2 border-amber-200 rounded-3xl p-2.5 shadow-inner flex flex-col items-center justify-center">
+          <div class="w-full flex items-center justify-between gap-2 mb-1.5">
+            <div class="flex items-center gap-1.5">
+              <span id="pic-source-badge" class="text-[11px] font-extrabold text-purple-700 bg-purple-50 border border-purple-200 px-2.5 py-0.5 rounded-full">🎨 專屬繪本插畫</span>
+              <span id="back-special-badge" class="hidden text-[11px] font-black px-2 py-0.5 rounded-full"></span>
+            </div>
+            <button type="button" id="btn-toggle-photo" data-action="toggleArtStyle" class="jelly-btn text-[11px] sm:text-xs font-black bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 px-2.5 py-1 rounded-full">
+              📷 切換真實照片
+            </button>
+          </div>
+          <div id="back-picture-slot" class="w-full min-h-[170px] flex items-center justify-center"></div>
+        </div>
+
+        <!-- Centered 3 Self-Rating Buttons (Above Word Details for iPad Ergonomics) -->
+        <div class="w-full max-w-xl bg-amber-50/95 border-2 border-amber-300 rounded-3xl p-3 shadow-md">
+          <div id="rating-lock-header" class="text-center text-xs font-black text-amber-800 mb-2">
+            👇 請點選你的記憶程度，自動進入下一題：
+          </div>
+          <div id="rating-lock-bar-wrap" class="hidden w-full h-1.5 bg-amber-200 rounded-full overflow-hidden mb-2">
+            <div id="rating-lock-bar" class="h-full bg-sky-500 rounded-full"></div>
+          </div>
+          <div id="same-round-cap-hint" class="hidden mb-2 text-center text-[11px] sm:text-xs font-black bg-indigo-100 text-indigo-800 border border-indigo-200 rounded-xl py-1 px-2">
+            🛡️ 本輪剛忘過：先穩固在 Lv.1，明天再驗收！
+          </div>
+          <div id="filler-next-wrap" class="hidden text-center">
+            <button type="button" data-action="finishFillerCard" class="jelly-btn w-full bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-black py-3.5 rounded-2xl border-b-4 border-indigo-700 text-base shadow">
+              ✨ 暖身完成！繼續下一題 ➔
+            </button>
+          </div>
+          <div id="rating-btn-grid" class="w-full grid grid-cols-3 gap-2.5 sm:gap-3.5">
+            <button type="button" data-action="rateCard" data-rating="forgot" class="rating-btn jelly-btn bg-rose-500 hover:bg-rose-600 text-white font-black py-3 sm:py-3.5 px-2 rounded-2xl border-b-4 border-rose-800 shadow-md text-center">
+              <div class="text-xl sm:text-2xl mb-0.5">😵</div>
+              <div class="text-sm sm:text-base">忘記了</div>
+              <div id="forgot-sub-label" class="text-[11px] opacity-95 font-bold">稍後再練</div>
+            </button>
+            <button type="button" data-action="rateCard" data-rating="hard" class="rating-btn jelly-btn bg-amber-500 hover:bg-amber-600 text-white font-black py-3 sm:py-3.5 px-2 rounded-2xl border-b-4 border-amber-800 shadow-md text-center">
+              <div class="text-xl sm:text-2xl mb-0.5">🤔</div>
+              <div class="text-sm sm:text-base">想了一下</div>
+              <div class="text-[11px] opacity-95 font-bold">明天複習</div>
+            </button>
+            <button type="button" data-action="rateCard" data-rating="easy" class="rating-btn jelly-btn bg-emerald-500 hover:bg-emerald-600 text-white font-black py-3 sm:py-3.5 px-2 rounded-2xl border-b-4 border-emerald-800 shadow-md text-center">
+              <div class="text-xl sm:text-2xl mb-0.5">🌟</div>
+              <div class="text-sm sm:text-base">秒答記得</div>
+              <div id="easy-sub-label" class="text-[11px] opacity-95 font-bold">1 天後複習</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Word Details & Example Sentence -->
+        <div class="w-full max-w-xl bg-white border-2 border-sky-200 rounded-2xl p-3.5 sm:p-4 shadow-sm space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+            <div>
+              <div class="flex flex-wrap items-baseline gap-2">
+                <span id="back-word-en" class="text-2xl sm:text-3xl font-black text-indigo-700">birthday</span>
+                <span id="back-word-zh" class="text-lg sm:text-xl font-black text-slate-800">生日</span>
+                <span id="back-cat-pill" class="text-xs font-extrabold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">12/7</span>
+              </div>
+              <div class="mt-1 flex items-center gap-1.5">
+                <span class="text-[11px] font-extrabold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-lg">發音音節</span>
+                <span id="back-syllable-text" class="text-sm sm:text-base font-black tracking-wider text-sky-700">bir-th-day</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" data-action="speakWordNormal" class="jelly-btn bg-sky-500 hover:bg-sky-600 text-white font-black px-3.5 py-2 rounded-xl border-b-4 border-sky-700 shadow text-xs sm:text-sm">🔊 單字</button>
+              <button type="button" data-action="speakWordSlow" class="jelly-btn bg-teal-500 hover:bg-teal-600 text-white font-black px-3 py-2 rounded-xl border-b-4 border-teal-700 shadow text-xs sm:text-sm">🐢 慢速</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-amber-50/90 border border-amber-200 rounded-xl p-3">
+            <div class="space-y-1 text-left">
+              <div class="text-[11px] font-black tracking-wider text-amber-700">✨ 造句小練習</div>
+              <p id="back-example-en" class="text-sm sm:text-base font-black text-slate-800"></p>
+              <p id="back-example-zh" class="text-xs sm:text-sm font-bold text-slate-600"></p>
+            </div>
+            <div class="flex sm:flex-col shrink-0 gap-1.5">
+              <button type="button" data-action="speakSentenceNormal" class="jelly-btn bg-indigo-500 hover:bg-indigo-600 text-white font-black px-3.5 py-2 rounded-xl border-b-4 border-indigo-700 shadow text-xs sm:text-sm whitespace-nowrap">🔊 唸句子</button>
+              <button type="button" data-action="speakSentenceSlow" class="jelly-btn bg-purple-500 hover:bg-purple-600 text-white font-black px-3 py-1.5 rounded-xl border-b-4 border-purple-700 shadow text-xs whitespace-nowrap">🐢 慢速句子</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 3: Lv.2 -> Lv.3 LISTEN & PICK PICTURE (3-Choice Objective Gate) -->
+      <div id="stage-lv2-listen" class="card-animate hidden bg-gradient-to-b from-sky-50 via-white to-indigo-50 border-4 border-sky-400 rounded-3xl shadow-xl p-4 sm:p-6 flex flex-col items-center gap-4">
+        <div class="w-full flex flex-wrap items-center justify-between gap-2">
+          <span class="bg-sky-500 text-white font-black text-xs sm:text-sm px-3.5 py-1 rounded-full shadow-sm">
+            🎧 Lv.2 升 Lv.3 聽音選圖挑戰
+          </span>
+          <div class="flex items-center gap-1.5">
+            <span id="lv2-leech-badge" class="hidden bg-rose-100 text-rose-700 border border-rose-300 text-xs font-black px-2.5 py-0.5 rounded-full">🔥 魔王字</span>
+            <span id="lv2-cat-badge" class="bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1 rounded-full">12/7</span>
+          </div>
+        </div>
+
+        <div class="w-full max-w-lg bg-white border-2 border-sky-200 rounded-3xl p-4 text-center space-y-3 shadow-inner">
+          <div class="text-sm sm:text-base font-black text-slate-700">仔細聽英文發音，選出正確的圖片：</div>
+          <div class="flex items-center justify-center gap-3">
+            <button type="button" data-action="speakWordNormal" class="jelly-btn bg-sky-500 hover:bg-sky-600 text-white font-black text-base sm:text-lg px-6 py-3 rounded-2xl border-b-4 border-sky-700 shadow">
+              🔊 再聽一次
+            </button>
+            <button type="button" data-action="speakWordSlow" class="jelly-btn bg-teal-500 hover:bg-teal-600 text-white font-black text-base px-4 py-3 rounded-2xl border-b-4 border-teal-700 shadow">
+              🐢 慢速聽
+            </button>
+          </div>
+        </div>
+
+        <div id="lv2-options-grid" class="w-full max-w-xl grid grid-cols-3 gap-2.5 sm:gap-4"></div>
+        <div id="lv2-result-banner" class="hidden w-full max-w-xl rounded-2xl p-4 text-center space-y-2.5 shadow-md"></div>
+      </div>
+
+      <!-- STAGE 4: Lv.3 -> Lv.4 PHONICS CLOZE GATE -->
+      <div id="stage-lv3-cloze" class="card-animate hidden bg-gradient-to-b from-purple-50 via-white to-amber-50 border-4 border-purple-400 rounded-3xl shadow-xl p-4 sm:p-6 flex flex-col items-center gap-4">
+        <div class="w-full flex flex-wrap items-center justify-between gap-2">
+          <span class="bg-purple-600 text-white font-black text-xs sm:text-sm px-3.5 py-1 rounded-full shadow-sm">
+            🧩 Lv.3 升 Lv.4 自然發音挖空關卡
+          </span>
+          <div class="flex items-center gap-1.5">
+            <span id="lv3-leech-badge" class="hidden bg-rose-100 text-rose-700 border border-rose-300 text-xs font-black px-2.5 py-0.5 rounded-full">🔥 魔王字</span>
+            <span id="lv3-cat-badge" class="bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1 rounded-full">12/16</span>
+          </div>
+        </div>
+
+        <div class="w-full max-w-xl bg-white border-2 border-purple-200 rounded-3xl p-3.5 flex flex-col sm:flex-row items-center gap-3.5 shadow-inner">
+          <div id="lv3-picture-slot" class="w-full sm:w-[200px] shrink-0 flex items-center justify-center"></div>
+          <div class="flex-1 text-center sm:text-left space-y-2">
+            <div class="text-xs font-extrabold text-purple-700">聽發音並選出缺少的字母組合：</div>
+            <div id="lv3-zh-text" class="text-2xl sm:text-3xl font-black text-slate-900">烏龜</div>
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+              <button type="button" data-action="speakWordNormal" class="jelly-btn bg-sky-500 hover:bg-sky-600 text-white font-black text-xs sm:text-sm px-4 py-2 rounded-2xl border-b-4 border-sky-700 shadow">🔊 再聽一次</button>
+              <button type="button" data-action="speakWordSlow" class="jelly-btn bg-teal-500 hover:bg-teal-600 text-white font-black text-xs sm:text-sm px-3.5 py-2 rounded-2xl border-b-4 border-teal-700 shadow">🐢 慢速</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="lv3-word-display" class="w-full max-w-xl bg-white border-2 border-indigo-200 rounded-2xl py-5 px-4 text-center text-3xl sm:text-4xl font-black tracking-wider text-slate-900 shadow-sm">
+          t <span class="inline-block bg-purple-100 text-purple-700 border-2 border-dashed border-purple-400 rounded-xl px-3 py-0.5 mx-1">?</span> tle
+        </div>
+
+        <div id="lv3-choices-grid" class="w-full max-w-xl grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        <div id="lv3-result-banner" class="hidden w-full max-w-xl rounded-2xl p-4 text-center space-y-2.5 shadow-md"></div>
+
+        <div id="lv3-skip-wrap" class="w-full text-center">
+          <button type="button" data-action="lv3SoftFail" class="jelly-btn text-xs font-extrabold text-slate-500 hover:text-rose-600 bg-white border border-slate-200 px-3.5 py-1.5 rounded-full">
+            😅 還不熟，軟降級稍後再練
+          </button>
+        </div>
+      </div>
+
+      <!-- STAGE 5: Lv.4 -> Lv.5 & Lv.5 Golden Retest SCRAMBLED LETTER TILES -->
+      <div id="stage-spelling" class="card-animate hidden bg-gradient-to-b from-amber-50 via-white to-indigo-50 border-4 border-amber-400 rounded-3xl shadow-xl p-4 sm:p-6 flex flex-col items-center gap-3.5">
+        <div class="w-full flex flex-wrap items-center justify-between gap-2">
+          <span id="spell-title-badge" class="bg-gradient-to-r from-amber-400 to-yellow-500 text-amber-950 font-black text-xs sm:text-sm px-3.5 py-1 rounded-full shadow-sm border border-amber-600">
+            👑 Lv.4 升 Lv.5 終極拼字畢業考
+          </span>
+          <div class="flex items-center gap-1.5">
+            <span id="spell-leech-badge" class="hidden bg-rose-100 text-rose-700 border border-rose-300 text-xs font-black px-2.5 py-0.5 rounded-full">🔥 魔王字</span>
+            <span id="spell-cat-badge" class="bg-sky-100 text-sky-800 text-xs font-extrabold px-3 py-1 rounded-full">12/7</span>
+          </div>
+        </div>
+
+        <div class="w-full max-w-xl bg-white border-2 border-amber-200 rounded-3xl p-3 sm:p-4 shadow-inner flex flex-col sm:flex-row items-center gap-3.5">
+          <div id="spell-picture-slot" class="w-full sm:w-[200px] shrink-0 flex items-center justify-center"></div>
+          <div class="flex-1 text-center sm:text-left space-y-2">
+            <div class="text-xs font-extrabold text-amber-700">請聽發音並看中文，點選字母積木拼出單字：</div>
+            <div id="spell-zh-text" class="text-2xl sm:text-3xl font-black text-slate-900">生日</div>
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+              <button type="button" data-action="speakWordNormal" class="jelly-btn bg-sky-500 hover:bg-sky-600 text-white font-black text-xs sm:text-sm px-4 py-2 rounded-2xl border-b-4 border-sky-700 shadow">🔊 再聽一次</button>
+              <button type="button" data-action="speakWordSlow" class="jelly-btn bg-teal-500 hover:bg-teal-600 text-white font-black text-xs sm:text-sm px-3.5 py-2 rounded-2xl border-b-4 border-teal-700 shadow">🐢 慢速發音</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="spell-slots-box" class="w-full max-w-xl bg-white border-2 border-indigo-200 rounded-2xl p-3 sm:p-4 shadow-sm">
+          <div class="text-center text-[11px] font-extrabold text-slate-500 mb-2">點擊已填入的字母格可以退回喔！</div>
+          <div id="spell-slots-container" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 min-h-[50px]"></div>
+        </div>
+
+        <div class="w-full max-w-xl bg-indigo-50/90 border-2 border-indigo-200 rounded-3xl p-3.5 space-y-3">
+          <div id="spell-tiles-container" class="flex flex-wrap items-center justify-center gap-2"></div>
+          <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+            <button type="button" data-action="spellBackspace" class="jelly-btn bg-white hover:bg-slate-100 text-slate-800 border-2 border-slate-300 font-black text-xs sm:text-sm px-3 py-2 rounded-2xl shadow-sm">⬅️ 退回一格</button>
+            <button type="button" data-action="spellClear" class="jelly-btn bg-white hover:bg-slate-100 text-slate-800 border-2 border-slate-300 font-black text-xs sm:text-sm px-3 py-2 rounded-2xl shadow-sm">🔄 全部重排</button>
+            <button type="button" data-action="spellHint" class="jelly-btn bg-amber-400 hover:bg-amber-500 text-amber-950 border-b-4 border-amber-600 font-black text-xs sm:text-sm px-3.5 py-2 rounded-2xl shadow">💡 提示一字</button>
+            <button type="button" data-action="spellVerify" class="jelly-btn bg-emerald-500 hover:bg-emerald-600 text-white border-b-4 border-emerald-700 font-black text-xs sm:text-sm px-4 py-2 rounded-2xl shadow">✨ 送出檢查</button>
+          </div>
+        </div>
+
+        <div id="spell-result-banner" class="hidden w-full max-w-xl rounded-2xl p-4 text-center space-y-2.5 shadow-md"></div>
+
+        <div id="spell-demote-wrap" class="w-full text-center">
+          <button type="button" data-action="spellSoftFail" class="jelly-btn text-xs font-extrabold text-slate-500 hover:text-rose-600 bg-white border border-slate-200 px-3.5 py-1.5 rounded-full">
+            😅 還不熟，軟降級稍後再練
+          </button>
+        </div>
+      </div>
+
+      <!-- STAGE 6: ROUND COMPLETE / ALL DONE -->
+      <div id="stage-complete" class="card-animate hidden bg-white border-4 border-emerald-400 rounded-3xl shadow-xl p-7 sm:p-9 text-center space-y-4">
+        <div class="text-6xl">🏆</div>
+        <h2 id="complete-title" class="text-2xl sm:text-3xl font-black text-slate-800">太棒了！本輪任務完成！</h2>
+        <p id="complete-desc" class="text-sm sm:text-base font-bold text-slate-600">
+          魔法記憶島的單字都已經按遺忘曲線排好下次複習時間囉！
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button type="button" id="btn-extra-10" data-action="addTenMore" class="hidden jelly-btn bg-gradient-to-r from-amber-400 to-orange-500 text-white font-black text-base sm:text-lg px-6 py-3.5 rounded-3xl border-b-4 border-orange-700 shadow-lg">
+            🚀 狀態很好！再加練 10 題
+          </button>
+          <button type="button" data-action="practiceAhead" class="jelly-btn bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-black text-base sm:text-lg px-6 py-3.5 rounded-3xl border-b-4 border-indigo-800 shadow-lg">
+            🔄 提前多練一輪
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Quick Restore Modal -->
+  <div id="modal-restore" class="fixed inset-0 z-50 hidden bg-slate-900/65 flex items-center justify-center p-4">
+    <div class="bg-white border-4 border-sky-400 rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h2 class="text-lg sm:text-xl font-black text-slate-800">📂 還原學習進度</h2>
+        <button type="button" data-action="closeQuickRestore" class="jelly-btn text-slate-400 hover:text-slate-700 font-black text-xl px-2">✕</button>
+      </div>
+      <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3.5 space-y-2">
+        <div class="text-xs sm:text-sm font-black text-sky-900">方式一：選擇備份檔 (.json)</div>
+        <label class="jelly-btn inline-flex items-center gap-2 bg-sky-600 hover:bg-sky-700 text-white font-black text-xs sm:text-sm px-4 py-2.5 rounded-xl cursor-pointer shadow">
+          <span>📁 選擇備份檔案</span>
+          <input type="file" id="input-restore-file" accept=".json,application/json" class="hidden" />
+        </label>
+      </div>
+      <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3.5 space-y-2">
+        <div class="text-xs sm:text-sm font-black text-amber-900">方式二：貼上「一鍵存檔」複製的存檔碼</div>
+        <textarea id="input-restore-code" rows="3" placeholder="請在此貼上存檔碼..." class="w-full bg-white border-2 border-amber-300 focus:border-amber-500 focus:outline-none rounded-xl p-2.5 text-xs font-bold"></textarea>
+        <button type="button" data-action="applyRestoreCode" class="jelly-btn w-full bg-amber-500 hover:bg-amber-600 text-white font-black py-2.5 rounded-xl border-b-4 border-amber-700 text-xs sm:text-sm shadow">
+          貼上並還原進度
+        </button>
+      </div>
+      <p id="restore-feedback" class="text-xs font-bold text-rose-600 hidden"></p>
+    </div>
+  </div>
+
+  <!-- Multiplication Math Gate Modal -->
+  <div id="modal-math" class="fixed inset-0 z-50 hidden bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white border-4 border-indigo-400 rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-black text-slate-800">🔐 家長驗證</h2>
+        <button type="button" data-action="closeMathGate" class="jelly-btn text-slate-400 hover:text-slate-700 font-black text-xl px-2">✕</button>
+      </div>
+      <p class="text-sm font-bold text-slate-600">請回答乘法題以進入家長管理專區：</p>
+      <div id="math-q-text" class="text-center text-3xl font-black text-indigo-700 bg-indigo-50 py-3 rounded-2xl border-2 border-indigo-200">6 × 7 = ?</div>
+      <input type="number" id="math-input" inputmode="numeric" placeholder="請輸入答案" class="w-full text-center text-xl font-black border-2 border-slate-300 focus:border-indigo-500 focus:outline-none rounded-2xl py-2.5" />
+      <p id="math-err" class="text-xs font-bold text-rose-600 text-center hidden">答案不對喔，請再算一次！</p>
+      <button type="button" data-action="verifyMath" class="jelly-btn w-full bg-indigo-600 hover:bg-indigo-700 text-white font-black py-3 rounded-2xl border-b-4 border-indigo-900 shadow">確認進入</button>
+    </div>
+  </div>
+
+  <!-- Parent Dashboard Modal -->
+  <div id="modal-parent" class="fixed inset-0 z-50 hidden bg-slate-900/65 overflow-y-auto p-3 sm:p-6">
+    <div class="bg-white border-4 border-slate-300 rounded-3xl max-w-4xl mx-auto p-4 sm:p-6 shadow-2xl space-y-5 my-4">
+      <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3">
+        <div>
+          <h2 class="text-lg sm:text-2xl font-black text-slate-800">⚙️ 家長管理與遺忘曲線設定</h2>
+          <p class="text-xs font-bold text-slate-500">350 單字・兩段式拼字階梯・防暴點鎖定・軟降級・魔王字追蹤</p>
+        </div>
+        <button type="button" data-action="closeParent" class="jelly-btn bg-slate-200 hover:bg-slate-300 text-slate-800 font-black px-4 py-2 rounded-2xl text-sm">返回學習</button>
+      </div>
+
+      <!-- Stats Pills -->
+      <div id="parent-stats" class="flex flex-wrap items-center gap-2 text-xs font-black"></div>
+
+      <!-- Settings Row -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4">
+        <div class="space-y-1.5">
+          <label class="block text-xs font-black text-indigo-900">🎯 每日／每輪複習上限（防止漏背雪崩）</label>
+          <select id="setting-session-cap" class="w-full bg-white border-2 border-indigo-200 rounded-xl px-3 py-2 text-sm font-bold">
+            <option value="10">每輪 10 題</option>
+            <option value="20" selected>每輪 20 題（推薦）</option>
+            <option value="25">每輪 25 題</option>
+            <option value="30">每輪 30 題</option>
+            <option value="999">不限題數</option>
+          </select>
+        </div>
+        <div class="space-y-1.5">
+          <label class="block text-xs font-black text-indigo-900">🛡️ 翻卡自評防暴點鎖定</label>
+          <select id="setting-antispam" class="w-full bg-white border-2 border-indigo-200 rounded-xl px-3 py-2 text-sm font-bold">
+            <option value="1200" selected>開啟（鎖定 1.2 秒，聽完發音再點）</option>
+            <option value="0">關閉（立即解鎖）</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Manual Add Word -->
+      <section class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 space-y-2.5">
+        <h3 class="text-sm font-black text-sky-900">➕ 手動新增單字</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+          <input type="text" id="add-en" placeholder="英文 (如: panda)" class="bg-white border-2 border-sky-200 rounded-xl px-3 py-2 text-sm font-bold" />
+          <input type="text" id="add-zh" placeholder="中文 (如: 熊貓)" class="bg-white border-2 border-sky-200 rounded-xl px-3 py-2 text-sm font-bold" />
+          <input type="text" id="add-syl" placeholder="音節 (可選填)" class="bg-white border-2 border-sky-200 rounded-xl px-3 py-2 text-sm font-bold" />
+          <select id="add-cat" class="bg-white border-2 border-sky-200 rounded-xl px-3 py-2 text-sm font-bold"></select>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <span id="add-feedback" class="text-xs font-bold text-emerald-700"></span>
+          <button type="button" data-action="addCustomWord" class="jelly-btn bg-sky-600 hover:bg-sky-700 text-white font-black px-4 py-2 rounded-xl text-xs sm:text-sm shadow">加入字庫</button>
+        </div>
+      </section>
+
+      <!-- Word Management Table -->
+      <section class="space-y-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <input type="text" id="parent-search" placeholder="🔍 搜尋英文、中文或週次..." class="flex-1 min-w-[180px] bg-slate-50 border-2 border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold" />
+          <div id="parent-filter-tabs" class="flex flex-wrap gap-1.5">
+            <button type="button" data-action="parentFilter" data-filter="all" class="pfilter-btn jelly-btn bg-indigo-600 text-white px-2.5 py-1.5 rounded-xl text-xs font-black">全部</button>
+            <button type="button" data-action="parentFilter" data-filter="leech" class="pfilter-btn jelly-btn bg-slate-100 text-slate-700 px-2.5 py-1.5 rounded-xl text-xs font-black">🔥 魔王字</button>
+            <button type="button" data-action="parentFilter" data-filter="due" class="pfilter-btn jelly-btn bg-slate-100 text-slate-700 px-2.5 py-1.5 rounded-xl text-xs font-black">待複習</button>
+            <button type="button" data-action="parentFilter" data-filter="0-1" class="pfilter-btn jelly-btn bg-slate-100 text-slate-700 px-2.5 py-1.5 rounded-xl text-xs font-black">Lv.0–1</button>
+            <button type="button" data-action="parentFilter" data-filter="2-3" class="pfilter-btn jelly-btn bg-slate-100 text-slate-700 px-2.5 py-1.5 rounded-xl text-xs font-black">Lv.2–3</button>
+            <button type="button" data-action="parentFilter" data-filter="4-5" class="pfilter-btn jelly-btn bg-slate-100 text-slate-700 px-2.5 py-1.5 rounded-xl text-xs font-black">Lv.4–5</button>
+          </div>
+        </div>
+        <div class="max-h-72 overflow-y-auto border-2 border-slate-200 rounded-2xl">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-slate-100 sticky top-0 text-slate-700 font-black">
+              <tr>
+                <th class="py-2.5 px-2.5">單字 / 中文 / 週次</th>
+                <th class="py-2.5 px-2">等級 & 錯次</th>
+                <th class="py-2.5 px-2">下次複習</th>
+                <th class="py-2.5 px-2.5 text-right">快速測試 / 操作</th>
+              </tr>
+            </thead>
+            <tbody id="parent-tbody" class="divide-y divide-slate-100 font-bold"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script defer src="./js/words.js"></script>
+  <script defer src="./js/app.js"></script>
+</body>
+</html>
