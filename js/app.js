@@ -38,6 +38,7 @@
     preferPhoto: false,
     sessionCap: 20,
     antiSpamMs: 1200,
+    lv5KeyboardMode: true,
     isFlipped: false,
     ratingLocked: false,
     ratingUnlockTimer: null,
@@ -150,6 +151,7 @@
         preferPhoto: state.preferPhoto,
         sessionCap: state.sessionCap,
         antiSpamMs: state.antiSpamMs,
+        lv5KeyboardMode: state.lv5KeyboardMode,
         words: state.words
       }));
     } catch (e) {}
@@ -176,6 +178,7 @@
           state.preferPhoto = Boolean(p.preferPhoto);
           state.sessionCap = typeof p.sessionCap === "number" ? p.sessionCap : 20;
           state.antiSpamMs = typeof p.antiSpamMs === "number" ? p.antiSpamMs : 1200;
+          state.lv5KeyboardMode = typeof p.lv5KeyboardMode === "boolean" ? p.lv5KeyboardMode : true;
           saveState();
           return;
         }
@@ -1024,7 +1027,7 @@
   }
 
   // ============================================================
-  // STAGE 5: Lv.4 -> Lv.5 & Lv.5 Golden Retest (Scrambled Tiles)
+  // STAGE 5: Lv.4 -> Lv.5 & Lv.5 Golden Retest (Anti-Guess Engine)
   // ============================================================
   var TILE_PAL = [
     "bg-amber-300 border-amber-500 text-amber-950",
@@ -1034,40 +1037,81 @@
     "bg-purple-300 border-purple-500 text-purple-950"
   ];
 
+  var CONFUSABLE_LETTERS = {
+    a: ["e", "u", "o"], e: ["a", "i"], i: ["e", "y", "a"], o: ["u", "a"], u: ["o", "a"],
+    b: ["d", "p"], d: ["b", "t"], p: ["b", "t"], c: ["k", "s"], k: ["c", "g"],
+    g: ["j", "k"], j: ["g", "y"], m: ["n"], n: ["m"], f: ["v", "p"],
+    v: ["w", "f"], w: ["v", "r"], l: ["r"], r: ["l", "w"], s: ["c", "z"],
+    z: ["s"], t: ["d", "p"], h: ["w", "n"], q: ["k", "c"], x: ["s", "z"], y: ["i", "e"]
+  };
+
+  var QWERTY_ROWS = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
+
+  function shuffleArray(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var r = Math.floor(Math.random() * (i + 1));
+      var tmp = arr[i]; arr[i] = arr[r]; arr[r] = tmp;
+    }
+    return arr;
+  }
+
   function buildSpellingData(w) {
+    var isGolden = w.box === 5 && (w.lv5PassCount || 0) === 1;
+    var keyboardMode = Boolean(isGolden && state.lv5KeyboardMode);
     var target = String(w.en || "").trim();
     var slots = [], req = [];
     for (var i = 0; i < target.length; i++) {
       var ch = target.charAt(i);
       if (/[a-zA-Z]/.test(ch)) {
-        slots.push({ idx: i, exp: ch, fixed: false, tileId: null, wrong: false });
+        slots.push({ idx: i, exp: ch, fixed: false, tileId: null, typedChar: null });
         req.push(ch);
       } else {
-        slots.push({ idx: i, exp: ch, fixed: true, tileId: null, wrong: false });
+        slots.push({ idx: i, exp: ch, fixed: true, tileId: null, typedChar: null });
       }
     }
-    var dCount = req.length <= 4 ? 2 : 3;
-    var alpha = "abcdefghijklmnopqrstuvwxyz";
-    var used = {};
-    req.forEach(function (c) { used[c.toLowerCase()] = true; });
-    var dist = [], tries = 0;
-    while (dist.length < dCount && tries < 50) {
-      tries++;
-      var c = alpha.charAt(Math.floor(Math.random() * 26));
-      if (!used[c]) { used[c] = true; dist.push(c); }
+
+    var tiles = [];
+    if (!keyboardMode) {
+      var dCount = req.length <= 4 ? 4 : req.length <= 7 ? 5 : 6;
+      var used = {};
+      req.forEach(function (c) { used[c.toLowerCase()] = true; });
+
+      var confusablePool = [];
+      req.forEach(function (c) {
+        var list = CONFUSABLE_LETTERS[c.toLowerCase()] || [];
+        list.forEach(function (cand) {
+          if (!used[cand] && confusablePool.indexOf(cand) === -1) confusablePool.push(cand);
+        });
+      });
+      shuffleArray(confusablePool);
+
+      var dist = confusablePool.slice(0, dCount);
+      dist.forEach(function (c) { used[c] = true; });
+
+      var fallbackAlpha = "etaoinshrdlcumwfgypbvkjxqz";
+      for (var k = 0; k < fallbackAlpha.length && dist.length < dCount; k++) {
+        var fc = fallbackAlpha.charAt(k);
+        if (!used[fc]) { used[fc] = true; dist.push(fc); }
+      }
+
+      var all = shuffleArray(req.concat(dist));
+      tiles = all.map(function (ch, idx) {
+        return { id: "t_" + idx, ch: ch, used: false, cls: TILE_PAL[idx % TILE_PAL.length] };
+      });
     }
-    var all = req.concat(dist);
-    for (var j = all.length - 1; j > 0; j--) {
-      var r = Math.floor(Math.random() * (j + 1));
-      var t = all[j]; all[j] = all[r]; all[r] = t;
-    }
+
     return {
       wordId: w.id,
+      word: w,
+      isGolden: isGolden,
+      keyboardMode: keyboardMode,
       slots: slots,
-      tiles: all.map(function (ch, idx) {
-        return { id: "t_" + idx, ch: ch, used: false, cls: TILE_PAL[idx % TILE_PAL.length] };
-      }),
-      solved: false
+      tiles: tiles,
+      maxAttempts: 3,
+      attemptsLeft: 3,
+      hintUsed: false,
+      solved: false,
+      failed: false
     };
   }
 
@@ -1096,82 +1140,191 @@
       document.getElementById("spell-demote-wrap").classList.remove("hidden");
       speak(w.en, 0.9);
     }
+
+    var subEl = document.getElementById("spell-prompt-subtitle");
+    var capEl = document.getElementById("spell-slots-caption");
+    var clearBtn = document.getElementById("spell-btn-clear");
+    if (state.spelling.keyboardMode) {
+      if (subEl) subEl.textContent = "⌨️ 黃金複試盲打關卡：請聽發音並看中文，用鍵盤拼出完整單字！";
+      if (capEl) capEl.textContent = "點擊已填入的字母格可清除，拼好後請按「✨ 送出檢查」（支援實體鍵盤輸入）";
+      if (clearBtn) clearBtn.textContent = "🧹 全部清空";
+    } else {
+      if (subEl) subEl.textContent = "請聽發音並看中文，點選字母積木拼出單字（含相似音干擾字）：";
+      if (capEl) capEl.textContent = "點擊已填入的字母格可退回，拼好後請按「✨ 送出檢查」";
+      if (clearBtn) clearBtn.textContent = "🔄 全部重排";
+    }
+
     renderSpellingBoard();
+  }
+
+  function getSlotDisplayChar(s, sl) {
+    if (s.keyboardMode) return sl.typedChar;
+    var tile = sl.tileId ? s.tiles.find(function (t) { return t.id === sl.tileId; }) : null;
+    return tile ? tile.ch : null;
   }
 
   function renderSpellingBoard() {
     var s = state.spelling;
     if (!s) return;
+
+    var heartsBar = document.getElementById("spell-hearts-bar");
+    if (heartsBar) {
+      var hearts = "";
+      for (var h = 0; h < s.maxAttempts; h++) {
+        hearts += h < s.attemptsLeft ? "❤️" : "💔";
+      }
+      heartsBar.textContent = s.failed
+        ? hearts + " 機會已用完，請看正確拼法"
+        : hearts + " 剩餘 " + s.attemptsLeft + " / " + s.maxAttempts + " 次機會";
+    }
+
+    var hintBox = document.getElementById("spell-hint-syllable-box");
+    if (hintBox) {
+      if (s.hintUsed || s.solved || s.failed) {
+        var w = s.word;
+        hintBox.textContent = "💡 音節線索：" + (w.syllables || autoSyl(w.en));
+        hintBox.classList.remove("hidden");
+      } else {
+        hintBox.classList.add("hidden");
+      }
+    }
+
+    var locked = s.solved || s.failed;
+    var hintBtn = document.getElementById("spell-btn-hint");
+    if (hintBtn) {
+      hintBtn.disabled = locked || s.hintUsed;
+      hintBtn.textContent = s.hintUsed ? "💡 已用提示 (0/1)" : "💡 提示一字 (1/1)";
+      hintBtn.classList.toggle("opacity-45", locked || s.hintUsed);
+    }
+
+    var controlsPanel = document.getElementById("spell-controls-panel");
+    if (controlsPanel) {
+      controlsPanel.classList.toggle("hidden", locked);
+    }
+
     document.getElementById("spell-slots-container").innerHTML = s.slots.map(function (sl, i) {
-      if (sl.fixed) return "<span class=\"px-1 text-xl font-black text-slate-600\">" + (sl.exp === " " ? "&nbsp;&nbsp;" : esc(sl.exp)) + "</span>";
-      var tile = sl.tileId ? s.tiles.find(function (t) { return t.id === sl.tileId; }) : null;
-      if (tile) {
-        var st = s.solved ? "bg-emerald-100 border-2 border-emerald-500 text-emerald-900" :
-          sl.wrong ? "bg-rose-100 border-2 border-rose-500 text-rose-800" :
-          "bg-indigo-100 border-2 border-indigo-500 text-indigo-900";
-        return "<button type=\"button\" data-action=\"spellRemove\" data-idx=\"" + i + "\" class=\"letter-slot jelly-btn " + st + "\">" + esc(tile.ch) + "</button>";
+      if (sl.fixed) {
+        return "<span class=\"px-1 text-xl font-black text-slate-600\">" + (sl.exp === " " ? "&nbsp;&nbsp;" : esc(sl.exp)) + "</span>";
+      }
+      if (s.failed) {
+        return "<div class=\"letter-slot bg-emerald-50 border-2 border-emerald-500 text-emerald-800\">" + esc(sl.exp) + "</div>";
+      }
+      var ch = getSlotDisplayChar(s, sl);
+      if (ch) {
+        var st = s.solved
+          ? "bg-emerald-100 border-2 border-emerald-500 text-emerald-900"
+          : "bg-indigo-100 border-2 border-indigo-500 text-indigo-900";
+        return "<button type=\"button\" data-action=\"spellRemove\" data-idx=\"" + i + "\" " + (locked ? "disabled" : "") + " class=\"letter-slot jelly-btn " + st + "\">" + esc(ch) + "</button>";
       }
       return "<div class=\"letter-slot bg-slate-100 border-2 border-dashed border-slate-400 text-slate-300\">_</div>";
     }).join("");
 
-    document.getElementById("spell-tiles-container").innerHTML = s.tiles.map(function (t) {
-      if (t.used || s.solved) {
-        return "<button type=\"button\" disabled class=\"letter-tile border-2 border-slate-200 bg-slate-200 text-slate-400 opacity-35\">" + esc(t.ch) + "</button>";
-      }
-      return "<button type=\"button\" data-action=\"spellPick\" data-tid=\"" + esc(t.id) + "\" class=\"letter-tile jelly-btn border-2 " + t.cls + "\">" + esc(t.ch) + "</button>";
-    }).join("");
+    var tilesContainer = document.getElementById("spell-tiles-container");
+    if (s.keyboardMode) {
+      tilesContainer.className = "flex flex-col items-center gap-1.5 w-full";
+      tilesContainer.innerHTML = QWERTY_ROWS.map(function (row) {
+        return "<div class=\"kbd-row\">" + row.split("").map(function (ch) {
+          return "<button type=\"button\" data-action=\"spellKeyPick\" data-ch=\"" + ch + "\" " + (locked ? "disabled" : "") + " class=\"kbd-key jelly-btn uppercase\">" + ch + "</button>";
+        }).join("") + "</div>";
+      }).join("");
+    } else {
+      tilesContainer.className = "flex flex-wrap items-center justify-center gap-2";
+      tilesContainer.innerHTML = s.tiles.map(function (t) {
+        if (t.used || locked) {
+          return "<button type=\"button\" disabled class=\"letter-tile border-2 border-slate-200 bg-slate-200 text-slate-400 opacity-35\">" + esc(t.ch) + "</button>";
+        }
+        return "<button type=\"button\" data-action=\"spellPick\" data-tid=\"" + esc(t.id) + "\" class=\"letter-tile jelly-btn border-2 " + t.cls + "\">" + esc(t.ch) + "</button>";
+      }).join("");
+    }
   }
 
   function handleSpellVerify() {
     var s = state.spelling;
     var cur = getCurrentQueueItem();
-    if (!s || !cur || s.solved) return;
+    if (!s || !cur || s.solved || s.failed) return;
     var w = cur.word;
     var banner = document.getElementById("spell-result-banner");
 
-    if (s.slots.some(function (sl) { return !sl.fixed && !sl.tileId; })) {
+    var hasEmpty = s.slots.some(function (sl) {
+      return !sl.fixed && !getSlotDisplayChar(s, sl);
+    });
+    if (hasEmpty) {
       banner.className = "w-full max-w-xl rounded-2xl p-3 text-center bg-amber-100 border-2 border-amber-300 text-amber-900 text-xs font-black";
       banner.textContent = "還有空格還沒填完喔！";
       banner.classList.remove("hidden");
       return;
     }
 
-    var ok = true;
+    var wrongCount = 0;
     s.slots.forEach(function (sl) {
       if (sl.fixed) return;
-      var t = s.tiles.find(function (x) { return x.id === sl.tileId; });
-      sl.wrong = !(t && t.ch.toLowerCase() === sl.exp.toLowerCase());
-      if (sl.wrong) ok = false;
+      var ch = getSlotDisplayChar(s, sl);
+      if (!ch || ch.toLowerCase() !== sl.exp.toLowerCase()) wrongCount++;
     });
-    renderSpellingBoard();
 
-    if (!ok) {
+    if (wrongCount > 0) {
       playTone("wrong");
+      s.attemptsLeft = Math.max(0, s.attemptsLeft - 1);
       var box = document.getElementById("spell-slots-box");
       box.classList.remove("shake-wrong"); void box.offsetWidth; box.classList.add("shake-wrong");
-      banner.className = "w-full max-w-xl rounded-2xl p-3 text-center bg-rose-50 border-2 border-rose-300 text-rose-800 text-xs sm:text-sm font-black";
-      banner.textContent = "紅色的格子拼錯囉！點一下紅格退回重拼，或按「💡 提示一字」。";
+
+      if (s.attemptsLeft > 0) {
+        renderSpellingBoard();
+        speak(w.en, 0.78);
+        banner.className = "w-full max-w-xl rounded-2xl p-3 text-center bg-rose-50 border-2 border-rose-300 text-rose-800 text-xs sm:text-sm font-black";
+        banner.textContent = "有 " + wrongCount + " 個字母位置不對！請再聽一次發音檢查整串拼字（剩餘 " + s.attemptsLeft + " 次機會）";
+        banner.classList.remove("hidden");
+        return;
+      }
+
+      // 3 attempts exhausted: reveal answer + soft lapse
+      s.failed = true;
+      applySoftLapse(w);
+      saveState();
+      renderSpellingBoard();
+      document.getElementById("spell-demote-wrap").classList.add("hidden");
+      speak(w.en, 0.75);
+      banner.className = "w-full max-w-xl rounded-3xl p-4 text-center bg-rose-50 border-2 border-rose-300 text-rose-950 space-y-2 shadow-md";
+      banner.innerHTML =
+        "<div class=\"text-base sm:text-lg font-black text-rose-700\">💔 3 次機會用完囉！先記住正確拼法，等一下再練一次：</div>" +
+        "<div class=\"text-lg sm:text-xl font-black text-indigo-800\">" + esc(w.en) + " <span class=\"text-sm text-amber-700\">[" + esc(w.syllables) + "]</span> — " + esc(w.zh) + "</div>" +
+        "<div class=\"text-xs font-bold text-slate-600\">" + esc(w.exEn) + "（" + esc(w.exZh) + "）</div>" +
+        "<button type=\"button\" data-action=\"spellFailNext\" class=\"jelly-btn bg-rose-500 hover:bg-rose-600 text-white font-black text-sm sm:text-base px-6 py-2.5 rounded-2xl border-b-4 border-rose-700 shadow\">💪 記住了！隔幾題再練一次</button>";
       banner.classList.remove("hidden");
       return;
     }
 
     s.solved = true;
-    playTone("fanfare");
     var wasLapsed = Boolean(state.sessionLapsedIds[w.id]);
+    var usedRetryOrHint = s.hintUsed || s.attemptsLeft < s.maxAttempts;
+    playTone(usedRetryOrHint ? "success" : "fanfare");
+
     var msg = "";
     if (wasLapsed) {
       w.box = 1;
       w.nextReview = Date.now() + 1 * DAY_MS;
       msg = "🎉 拼對了！（本輪剛忘過，先穩固 Lv.1 明天驗收）";
-    } else if (w.box === 5 && (w.lv5PassCount || 0) === 1) {
+    } else if (usedRetryOrHint) {
+      var reason = s.hintUsed && s.attemptsLeft < s.maxAttempts ? "使用提示且有修正過" : s.hintUsed ? "使用過提示" : "修正試錯才拼對";
+      if (s.isGolden) {
+        w.box = 5;
+        w.lv5PassCount = 1;
+        w.nextReview = Date.now() + 3 * DAY_MS;
+        msg = "🌟 拼對了！因為本題有" + reason + "，3 天後再來一次無提示複試喔！";
+      } else {
+        w.box = 4;
+        w.nextReview = Date.now() + 2 * DAY_MS;
+        msg = "🌟 拼對了！因為本題有" + reason + "，2 天後再一次一次拼對就升 Lv.5！";
+      }
+    } else if (s.isGolden) {
       w.lv5PassCount = 2;
       w.nextReview = Date.now() + 30 * DAY_MS;
-      msg = "👑 黃金複試通過！晉升 30 天永久精通！";
+      msg = "👑 一次完美通過！黃金盲打複試成功，晉升 30 天永久精通！";
     } else {
       w.box = 5;
       w.lv5PassCount = 1;
       w.nextReview = Date.now() + 14 * DAY_MS;
-      msg = "🎉 拼字完全正確！晉升 Lv.5（14 天後黃金複試）";
+      msg = "🎉 一次拼對！完美晉升 Lv.5（14 天後全鍵盤黃金複試）";
     }
     saveState();
     renderSpellingBoard();
@@ -1253,6 +1406,8 @@
 
     document.getElementById("setting-session-cap").value = String(state.sessionCap);
     document.getElementById("setting-antispam").value = String(state.antiSpamMs);
+    var lv5Sel = document.getElementById("setting-lv5-keyboard");
+    if (lv5Sel) lv5Sel.value = state.lv5KeyboardMode ? "1" : "0";
 
     var addCat = document.getElementById("add-cat");
     if (addCat && addCat.options.length === 0) {
@@ -1284,6 +1439,7 @@
           "<button type=\"button\" data-action=\"jumpTest\" data-id=\"" + esc(w.id) + "\" data-lv=\"2\" class=\"jelly-btn bg-sky-100 text-sky-900 px-1.5 py-1 rounded-lg font-black\">🎧 測Lv.2</button>" +
           "<button type=\"button\" data-action=\"jumpTest\" data-id=\"" + esc(w.id) + "\" data-lv=\"3\" class=\"jelly-btn bg-purple-100 text-purple-900 px-1.5 py-1 rounded-lg font-black\">🧩 測Lv.3</button>" +
           "<button type=\"button\" data-action=\"jumpTest\" data-id=\"" + esc(w.id) + "\" data-lv=\"4\" class=\"jelly-btn bg-emerald-100 text-emerald-900 px-1.5 py-1 rounded-lg font-black\">👑 測Lv.4</button>" +
+          "<button type=\"button\" data-action=\"jumpTest\" data-id=\"" + esc(w.id) + "\" data-lv=\"5\" class=\"jelly-btn bg-amber-100 text-amber-900 px-1.5 py-1 rounded-lg font-black\">🏆 測Lv.5</button>" +
         "</td></tr>";
     }).join("");
   }
@@ -1400,33 +1556,54 @@
     },
     spellPick: function (el) {
       var s = state.spelling;
-      if (!s || s.solved) return;
+      if (!s || s.solved || s.failed || s.keyboardMode) return;
       var t = s.tiles.find(function (x) { return x.id === el.getAttribute("data-tid") && !x.used; });
       var sl = s.slots.find(function (x) { return !x.fixed && !x.tileId; });
       if (!t || !sl) return;
-      t.used = true; sl.tileId = t.id; sl.wrong = false;
+      t.used = true; sl.tileId = t.id;
       playTone("pop");
       renderSpellingBoard();
-      if (!s.slots.some(function (x) { return !x.fixed && !x.tileId; })) setTimeout(handleSpellVerify, 180);
+    },
+    spellKeyPick: function (el) {
+      var s = state.spelling;
+      if (!s || s.solved || s.failed || !s.keyboardMode) return;
+      var ch = el.getAttribute("data-ch");
+      var sl = s.slots.find(function (x) { return !x.fixed && !x.typedChar; });
+      if (!ch || !sl) return;
+      sl.typedChar = /[A-Z]/.test(sl.exp) ? ch.toUpperCase() : ch.toLowerCase();
+      playTone("pop");
+      renderSpellingBoard();
     },
     spellRemove: function (el) {
       var s = state.spelling;
-      if (!s || s.solved) return;
+      if (!s || s.solved || s.failed) return;
       var sl = s.slots[parseInt(el.getAttribute("data-idx"), 10)];
-      if (!sl || sl.fixed || !sl.tileId) return;
-      var t = s.tiles.find(function (x) { return x.id === sl.tileId; });
-      if (t) t.used = false;
-      sl.tileId = null; sl.wrong = false;
+      if (!sl || sl.fixed) return;
+      if (s.keyboardMode) {
+        if (!sl.typedChar) return;
+        sl.typedChar = null;
+      } else {
+        if (!sl.tileId) return;
+        var t = s.tiles.find(function (x) { return x.id === sl.tileId; });
+        if (t) t.used = false;
+        sl.tileId = null;
+      }
       renderSpellingBoard();
     },
     spellBackspace: function () {
       var s = state.spelling;
-      if (!s || s.solved) return;
+      if (!s || s.solved || s.failed) return;
       for (var i = s.slots.length - 1; i >= 0; i--) {
-        if (!s.slots[i].fixed && s.slots[i].tileId) {
+        if (s.slots[i].fixed) continue;
+        if (s.keyboardMode && s.slots[i].typedChar) {
+          s.slots[i].typedChar = null;
+          renderSpellingBoard();
+          return;
+        }
+        if (!s.keyboardMode && s.slots[i].tileId) {
           var t = s.tiles.find(function (x) { return x.id === s.slots[i].tileId; });
           if (t) t.used = false;
-          s.slots[i].tileId = null; s.slots[i].wrong = false;
+          s.slots[i].tileId = null;
           renderSpellingBoard();
           return;
         }
@@ -1434,40 +1611,67 @@
     },
     spellClear: function () {
       var s = state.spelling;
-      if (!s || s.solved) return;
-      s.slots.forEach(function (sl) { if (!sl.fixed) { sl.tileId = null; sl.wrong = false; } });
+      if (!s || s.solved || s.failed) return;
+      s.slots.forEach(function (sl) { if (!sl.fixed) { sl.tileId = null; sl.typedChar = null; } });
       s.tiles.forEach(function (t) { t.used = false; });
       document.getElementById("spell-result-banner").classList.add("hidden");
       renderSpellingBoard();
     },
     spellHint: function () {
       var s = state.spelling;
-      if (!s || s.solved) return;
+      if (!s || s.solved || s.failed || s.hintUsed) return;
       var targetSlot = s.slots.find(function (sl) {
         if (sl.fixed) return false;
-        if (!sl.tileId) return true;
-        var t = s.tiles.find(function (x) { return x.id === sl.tileId; });
-        return !t || t.ch.toLowerCase() !== sl.exp.toLowerCase();
+        var curCh = getSlotDisplayChar(s, sl);
+        return !curCh || curCh.toLowerCase() !== sl.exp.toLowerCase();
       });
       if (!targetSlot) return;
+
+      s.hintUsed = true;
+      if (s.keyboardMode) {
+        targetSlot.typedChar = targetSlot.exp;
+        playTone("pop");
+        renderSpellingBoard();
+        return;
+      }
+
       if (targetSlot.tileId) {
         var oldT = s.tiles.find(function (x) { return x.id === targetSlot.tileId; });
         if (oldT) oldT.used = false;
         targetSlot.tileId = null;
       }
       var match = s.tiles.find(function (t) { return !t.used && t.ch.toLowerCase() === targetSlot.exp.toLowerCase(); });
-      if (match) {
-        match.used = true; targetSlot.tileId = match.id; targetSlot.wrong = false;
-        playTone("pop");
-        renderSpellingBoard();
-        if (!s.slots.some(function (x) { return !x.fixed && !x.tileId; })) setTimeout(handleSpellVerify, 180);
+      if (!match) {
+        var donorSlot = s.slots.find(function (sl) {
+          if (sl.fixed || sl === targetSlot || !sl.tileId) return false;
+          var dt = s.tiles.find(function (x) { return x.id === sl.tileId; });
+          return dt && dt.ch.toLowerCase() === targetSlot.exp.toLowerCase() && dt.ch.toLowerCase() !== sl.exp.toLowerCase();
+        });
+        if (donorSlot) {
+          match = s.tiles.find(function (x) { return x.id === donorSlot.tileId; });
+          donorSlot.tileId = null;
+          if (match) match.used = false;
+        }
       }
+      if (match) {
+        match.used = true;
+        targetSlot.tileId = match.id;
+      }
+      playTone("pop");
+      renderSpellingBoard();
     },
     spellVerify: handleSpellVerify,
     spellNext: function () {
       state.queue.shift();
       state.roundDone++;
       state.spelling = null;
+      renderAll();
+    },
+    spellFailNext: function () {
+      var c = getCurrentQueueItem();
+      if (c) requeueWithSpacing(c.word.id);
+      state.spelling = null;
+      saveState();
       renderAll();
     },
     spellSoftFail: function () {
@@ -1500,6 +1704,7 @@
       w.box = lv;
       w.nextReview = Date.now();
       if (lv === 0) { w.lapseCount = 0; w.lv5PassCount = 0; }
+      else if (lv === 5) { w.lv5PassCount = 1; }
       saveState();
       document.getElementById("modal-parent").classList.add("hidden");
       state.queue = [{ id: w.id, isFiller: false }].concat(state.queue.filter(function (q) { return q.id !== w.id; }));
@@ -1567,12 +1772,58 @@
     saveState();
   });
 
+  var lv5KbEl = document.getElementById("setting-lv5-keyboard");
+  if (lv5KbEl) {
+    lv5KbEl.addEventListener("change", function (e) {
+      state.lv5KeyboardMode = e.target.value !== "0";
+      state.spelling = null;
+      saveState();
+    });
+  }
+
+  document.addEventListener("keydown", function (e) {
+    var stage = document.getElementById("stage-spelling");
+    if (!stage || stage.classList.contains("hidden")) return;
+    if (!document.getElementById("modal-restore").classList.contains("hidden") ||
+        !document.getElementById("modal-math").classList.contains("hidden") ||
+        !document.getElementById("modal-parent").classList.contains("hidden")) return;
+    var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+    if (tag === "input" || tag === "textarea" || tag === "select") return;
+    var s = state.spelling;
+    if (!s || s.solved || s.failed) return;
+
+    if (e.key === "Backspace") {
+      e.preventDefault();
+      ACTIONS.spellBackspace();
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      ACTIONS.spellVerify();
+    } else if (/^[a-zA-Z]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      var lower = e.key.toLowerCase();
+      if (s.keyboardMode) {
+        var sl = s.slots.find(function (x) { return !x.fixed && !x.typedChar; });
+        if (sl) {
+          sl.typedChar = /[A-Z]/.test(sl.exp) ? lower.toUpperCase() : lower;
+          playTone("pop");
+          renderSpellingBoard();
+        }
+      } else {
+        var t = s.tiles.find(function (x) { return !x.used && x.ch.toLowerCase() === lower; });
+        var slTile = s.slots.find(function (x) { return !x.fixed && !x.tileId; });
+        if (t && slTile) {
+          t.used = true; slTile.tileId = t.id;
+          playTone("pop");
+          renderSpellingBoard();
+        }
+      }
+    }
+  });
+
   document.getElementById("parent-search").addEventListener("input", renderParentDashboard);
   document.getElementById("math-input").addEventListener("keydown", function (e) {
     if (e.key === "Enter") ACTIONS.verifyMath();
   });
-
-  loadState();
 
   // PWA Service Worker registration (http/https only)
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {

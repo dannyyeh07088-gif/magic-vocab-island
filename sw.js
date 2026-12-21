@@ -1,4 +1,4 @@
-const CACHE_NAME = "magic-vocab-island-v1";
+const CACHE_NAME = "magic-vocab-island-v2";
 
 const APP_SHELL_URLS = [
   "./",

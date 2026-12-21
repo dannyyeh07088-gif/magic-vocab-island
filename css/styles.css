@@ -207,3 +207,33 @@ textarea {
   align-items: center;
   justify-content: center;
 }
+
+.kbd-row {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.kbd-key {
+  flex: 1 1 0;
+  max-width: 44px;
+  min-width: 26px;
+  height: 44px;
+  font-size: 1.05rem;
+  font-weight: 900;
+  border-radius: 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  color: #1E293B;
+  border: 2px solid #CBD5E1;
+  border-bottom-width: 4px;
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.08);
+}
+
+.kbd-key:hover {
+  background: #EEF2FF;
+  border-color: #818CF8;
+}

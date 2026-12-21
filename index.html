@@ -272,8 +272,11 @@
         <div class="w-full max-w-xl bg-white border-2 border-amber-200 rounded-3xl p-3 sm:p-4 shadow-inner flex flex-col sm:flex-row items-center gap-3.5">
           <div id="spell-picture-slot" class="w-full sm:w-[200px] shrink-0 flex items-center justify-center"></div>
           <div class="flex-1 text-center sm:text-left space-y-2">
-            <div class="text-xs font-extrabold text-amber-700">請聽發音並看中文，點選字母積木拼出單字：</div>
+            <div id="spell-prompt-subtitle" class="text-xs font-extrabold text-amber-700">請聽發音並看中文，點選字母積木拼出單字：</div>
             <div id="spell-zh-text" class="text-2xl sm:text-3xl font-black text-slate-900">生日</div>
+            <div id="spell-hearts-bar" class="inline-flex items-center gap-1.5 bg-rose-50 border border-rose-200 text-rose-700 text-xs font-black px-3 py-1 rounded-full">
+              ❤️❤️❤️ 剩餘 3 / 3 次機會
+            </div>
             <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
               <button type="button" data-action="speakWordNormal" class="jelly-btn bg-sky-500 hover:bg-sky-600 text-white font-black text-xs sm:text-sm px-4 py-2 rounded-2xl border-b-4 border-sky-700 shadow">🔊 再聽一次</button>
               <button type="button" data-action="speakWordSlow" class="jelly-btn bg-teal-500 hover:bg-teal-600 text-white font-black text-xs sm:text-sm px-3.5 py-2 rounded-2xl border-b-4 border-teal-700 shadow">🐢 慢速發音</button>
@@ -281,18 +284,19 @@
           </div>
         </div>
 
-        <div id="spell-slots-box" class="w-full max-w-xl bg-white border-2 border-indigo-200 rounded-2xl p-3 sm:p-4 shadow-sm">
-          <div class="text-center text-[11px] font-extrabold text-slate-500 mb-2">點擊已填入的字母格可以退回喔！</div>
+        <div id="spell-slots-box" class="w-full max-w-xl bg-white border-2 border-indigo-200 rounded-2xl p-3 sm:p-4 shadow-sm space-y-2">
+          <div id="spell-slots-caption" class="text-center text-[11px] font-extrabold text-slate-500">點擊已填入的字母格可退回，拼好後請按「✨ 送出檢查」</div>
           <div id="spell-slots-container" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 min-h-[50px]"></div>
+          <div id="spell-hint-syllable-box" class="hidden text-center text-xs font-black text-amber-800 bg-amber-50 border border-amber-200 rounded-xl py-1.5 px-3"></div>
         </div>
 
-        <div class="w-full max-w-xl bg-indigo-50/90 border-2 border-indigo-200 rounded-3xl p-3.5 space-y-3">
+        <div id="spell-controls-panel" class="w-full max-w-xl bg-indigo-50/90 border-2 border-indigo-200 rounded-3xl p-3 sm:p-3.5 space-y-3">
           <div id="spell-tiles-container" class="flex flex-wrap items-center justify-center gap-2"></div>
           <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
-            <button type="button" data-action="spellBackspace" class="jelly-btn bg-white hover:bg-slate-100 text-slate-800 border-2 border-slate-300 font-black text-xs sm:text-sm px-3 py-2 rounded-2xl shadow-sm">⬅️ 退回一格</button>
-            <button type="button" data-action="spellClear" class="jelly-btn bg-white hover:bg-slate-100 text-slate-800 border-2 border-slate-300 font-black text-xs sm:text-sm px-3 py-2 rounded-2xl shadow-sm">🔄 全部重排</button>
-            <button type="button" data-action="spellHint" class="jelly-btn bg-amber-400 hover:bg-amber-500 text-amber-950 border-b-4 border-amber-600 font-black text-xs sm:text-sm px-3.5 py-2 rounded-2xl shadow">💡 提示一字</button>
-            <button type="button" data-action="spellVerify" class="jelly-btn bg-emerald-500 hover:bg-emerald-600 text-white border-b-4 border-emerald-700 font-black text-xs sm:text-sm px-4 py-2 rounded-2xl shadow">✨ 送出檢查</button>
+            <button type="button" id="spell-btn-backspace" data-action="spellBackspace" class="jelly-btn bg-white hover:bg-slate-100 text-slate-800 border-2 border-slate-300 font-black text-xs sm:text-sm px-3 py-2 rounded-2xl shadow-sm">⬅️ 退回一格</button>
+            <button type="button" id="spell-btn-clear" data-action="spellClear" class="jelly-btn bg-white hover:bg-slate-100 text-slate-800 border-2 border-slate-300 font-black text-xs sm:text-sm px-3 py-2 rounded-2xl shadow-sm">🔄 全部重排</button>
+            <button type="button" id="spell-btn-hint" data-action="spellHint" class="jelly-btn bg-amber-400 hover:bg-amber-500 text-amber-950 border-b-4 border-amber-600 font-black text-xs sm:text-sm px-3.5 py-2 rounded-2xl shadow">💡 提示一字 (1/1)</button>
+            <button type="button" id="spell-btn-verify" data-action="spellVerify" class="jelly-btn bg-emerald-500 hover:bg-emerald-600 text-white border-b-4 border-emerald-700 font-black text-xs sm:text-sm px-4 py-2 rounded-2xl shadow">✨ 送出檢查</button>
           </div>
         </div>
 
@@ -379,7 +383,7 @@
       <div id="parent-stats" class="flex flex-wrap items-center gap-2 text-xs font-black"></div>
 
       <!-- Settings Row -->
-      <section class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4">
+      <section class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4">
         <div class="space-y-1.5">
           <label class="block text-xs font-black text-indigo-900">🎯 每日／每輪複習上限（防止漏背雪崩）</label>
           <select id="setting-session-cap" class="w-full bg-white border-2 border-indigo-200 rounded-xl px-3 py-2 text-sm font-bold">
@@ -395,6 +399,13 @@
           <select id="setting-antispam" class="w-full bg-white border-2 border-indigo-200 rounded-xl px-3 py-2 text-sm font-bold">
             <option value="1200" selected>開啟（鎖定 1.2 秒，聽完發音再點）</option>
             <option value="0">關閉（立即解鎖）</option>
+          </select>
+        </div>
+        <div class="space-y-1.5">
+          <label class="block text-xs font-black text-indigo-900">⌨️ Lv.5 黃金複試作答方式</label>
+          <select id="setting-lv5-keyboard" class="w-full bg-white border-2 border-indigo-200 rounded-xl px-3 py-2 text-sm font-bold">
+            <option value="1" selected>全鍵盤盲打模式（防猜字，推薦）</option>
+            <option value="0">字母積木模式（含相似干擾字母）</option>
           </select>
         </div>
       </section>
