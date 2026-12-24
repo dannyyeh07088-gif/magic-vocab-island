@@ -18,6 +18,7 @@ var CATEGORIES = [
   { id: "__leech__", label: "專攻魔王字", icon: "🔥" },
   { id: "12/11 單複數", label: "12/11 單複數", icon: "🧅" },
   { id: "12/16 Phonics", label: "12/16 Phonics", icon: "🔤" },
+  { id: "12/25", label: "12/25", icon: "🥪" },
   { id: "12/7", label: "12/7", icon: "📅" },
   { id: "12/14", label: "12/14", icon: "📅" },
   { id: "12/21", label: "12/21", icon: "📅" },
@@ -466,7 +467,19 @@ var RAW_WORDS = [
   ["課堂練習 (身體/衣著)","shirt","襯衫","shirt","He wears a white shirt.","他穿白襯衫。","1f454"],
   ["課堂練習 (身體/衣著)","shoe","鞋","shoe","Tie your shoe laces.","綁好鞋帶。","1f45f"],
   ["課堂練習 (身體/衣著)","skirt","裙子","skirt","Her pink skirt spins.","她的粉紅裙子會旋轉。","1fa73"],
-  ["課堂練習 (身體/衣著)","sock","襪子","sock","Wear clean white socks.","穿乾淨白襪子。","1f9e6"]
+  ["課堂練習 (身體/衣著)","sock","襪子","sock","Wear clean white socks.","穿乾淨白襪子。","1f9e6"],
+
+  // 12/25 (10)
+  ["12/25","pepper","甜椒 / 胡椒","pep-per","We grow a red pepper in the garden.","我們在花園裡種了一顆紅甜椒。","1fad1"],
+  ["12/25","peanut","花生","pea-nut","I like crunchy peanut butter.","我喜歡香脆的花生醬。","1f95c"],
+  ["12/25","butter","奶油","but-ter","Spread butter on warm bread.","把奶油抹在溫熱的麵包上。","1f9c8"],
+  ["12/25","jelly","果醬 / 果凍","jel-ly","She puts sweet jelly on toast.","她在吐司上抹了甜甜的果醬。","1f36e"],
+  ["12/25","sandwich","三明治","sand-wich","I eat a yummy sandwich for lunch.","我午餐吃了一個美味的三明治。","1f96a"],
+  ["12/25","garden","花園","gar-den","Butterflies fly in our garden.","蝴蝶在花園飛舞。","1f3e1"],
+  ["12/25","eat","吃","eat","Wash your hands before you eat.","吃東西前要洗手。","1f374"],
+  ["12/25","hungry","餓的","hun-gry","I am hungry after playing outside.","在外面玩完之後我好餓。","1f924"],
+  ["12/25","run","跑","run","I can run very fast.","我可以跑很快。","1f3c3"],
+  ["12/25","pull","拉","pull","Pull the rope with both hands!","用雙手一起拉繩子！","1faa2"]
 ];
 
   global.MAGIC_ISLAND_DATA = {
