@@ -810,6 +810,9 @@
       speak(w.en, 0.9);
     }
 
+    var skipWrap = document.getElementById("lv2-skip-wrap");
+    if (skipWrap) skipWrap.classList.toggle("hidden", state.lv2Data.answered);
+
     var grid = document.getElementById("lv2-options-grid");
     grid.innerHTML = "";
     state.lv2Data.options.forEach(function (opt) {
@@ -870,6 +873,29 @@
         "<button type=\"button\" data-action=\"lv2Next\" data-passed=\"0\" class=\"jelly-btn bg-rose-500 text-white font-black px-6 py-2.5 rounded-2xl border-b-4 border-rose-700 text-sm shadow\">💪 記住了，隔幾題再挑戰</button>";
       banner.classList.remove("hidden");
     }
+  }
+
+  function handleLv2Forgot() {
+    var cur = getCurrentQueueItem();
+    if (!cur || !state.lv2Data || state.lv2Data.answered) return;
+    var w = cur.word;
+    state.lv2Data.answered = true;
+    state.lv2Data.pickedId = null;
+    state.lv2Data.forgot = true;
+    var banner = document.getElementById("lv2-result-banner");
+
+    playTone("wrong");
+    applySoftLapse(w);
+    saveState();
+    renderLv2Stage(w);
+    speak(w.en, 0.85);
+    banner.className = "w-full max-w-xl rounded-2xl p-4 text-center bg-rose-50 border-2 border-rose-300 text-rose-900 space-y-2";
+    banner.innerHTML =
+      "<div class=\"text-base font-black text-rose-700\">😵 沒關係！忘記了就先看一下答案，綠色框框這張才是喔：</div>" +
+      "<div class=\"text-lg font-black text-indigo-800\">" + esc(w.en) + " <span class=\"text-sm text-amber-700\">[" + esc(w.syllables) + "]</span> — " + esc(w.zh) + "</div>" +
+      "<div class=\"text-xs font-bold text-slate-600\">" + esc(w.exEn) + "（" + esc(w.exZh) + "）</div>" +
+      "<button type=\"button\" data-action=\"lv2Next\" data-passed=\"0\" class=\"jelly-btn bg-rose-500 text-white font-black px-6 py-2.5 rounded-2xl border-b-4 border-rose-700 text-sm shadow\">💪 記住了，隔幾題再挑戰</button>";
+    banner.classList.remove("hidden");
   }
 
   function handleLv2Next(passed) {
@@ -1536,6 +1562,7 @@
       renderAll();
     },
     lv2Pick: function (el) { handleLv2Pick(el.getAttribute("data-opt-id")); },
+    lv2Forgot: handleLv2Forgot,
     lv2Next: function (el) { handleLv2Next(el.getAttribute("data-passed") === "1"); },
     lv3Pick: function (el) { handleLv3Pick(el.getAttribute("data-chunk")); },
     lv3Next: function () {
