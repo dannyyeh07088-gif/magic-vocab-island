@@ -117,14 +117,67 @@
       }
     });
 
-    // Keep any custom user-added words
+  var LEGACY_ART_OVERRIDES = {
+    "desk": { from: "1f5a5", to: "./assets/words/desk.jpg" },
+    "children": { from: "1f467-200d-1f466", to: "./assets/words/children.jpg" },
+    "bean": { from: "1fadb", to: "./assets/words/bean.jpg" },
+    "skirt": { from: "1fa73", to: "./assets/words/skirt.jpg" },
+    "hall": { from: "1f6b6", to: "./assets/words/hall.jpg" },
+    "mat": { from: "1f9f6", to: "./assets/words/mat.jpg" },
+    "young": { from: "1f436", to: "./assets/words/young.jpg" },
+    "kick": { from: "1f9bf", to: "./assets/words/kick.jpg" },
+    "table": { from: "1f37d", to: "./assets/words/table.jpg" },
+    "bookcase": { from: "1f4da", to: "./assets/words/bookcase.jpg" },
+    "floor": { from: "1f9f9", to: "./assets/words/floor.jpg" },
+    "cupboard": { from: "1f5c4", to: "./assets/words/cupboard.jpg" },
+    "eraser": { from: "1f9fd", to: "./assets/words/eraser.svg" },
+    "rubber": { from: "1f9fd", to: "./assets/words/eraser.svg" },
+    "pea": { from: "1f331", to: "./assets/words/pea.svg" },
+    "lime": { from: "1f34b", to: "./assets/words/lime.svg" },
+    "tail": { from: "1f415", to: "./assets/words/tail.svg" },
+    "flat": { from: "1f3ec", to: "./assets/words/apartment.svg" },
+    "apartment": { from: "1f3e2", to: "./assets/words/apartment.svg" },
+    "head": { from: "1f5e3", to: "./assets/words/head.svg" },
+    "open": { from: "1f381", to: "./assets/words/open.svg" },
+    "armchair": { from: "1fa91", to: "./assets/words/armchair.svg" },
+    "board": { from: "1f4cb", to: "./assets/words/board.svg" },
+    "lamp": { from: "1f4a1", to: "./assets/words/lamp.svg" },
+    "fruit": { from: "1f353", to: "./assets/words/fruit.svg" },
+    "room": { from: "1f6aa", to: "./assets/words/room.svg" },
+    "living room": { from: "1f6cb", to: "./assets/words/living_room.svg" },
+    "bedroom": { from: "1f6cc", to: "./assets/words/bedroom.svg" },
+    "dining room": { from: "1f37d", to: "./assets/words/dining_room.svg" },
+    "clothes": { from: "1f455", to: "./assets/words/clothes.svg" },
+    "line": { from: "1f4cf", to: "./assets/words/line.svg" },
+    "shirt": { from: "1f454", to: "./assets/words/shirt.svg" },
+    "jelly": { from: "1f36e", to: "./assets/words/jelly.svg" },
+    "sausage": { from: "1f32d", to: "./assets/words/sausage.svg" },
+    "pull": { from: "1faa2", to: "./assets/words/pull.svg" },
+    "go": { from: "1f3c3", to: "./assets/words/go.svg" },
+    "lunch": { from: "1f96a", to: "./assets/words/lunch.svg" },
+    "zoo": { from: "1f981", to: "./assets/words/zoo.svg" },
+    "play": { from: "1f3aa", to: "./assets/words/play.svg" },
+    "picture": { from: "1f3a8", to: "./assets/words/picture.svg" },
+    "hit": { from: "1f3be", to: "./assets/words/hit.svg" },
+    "catch": { from: "1f93e", to: "./assets/words/catch.svg" },
+    "doll": { from: "1fa86", to: "./assets/words/doll.svg" },
+    "face": { from: "1f60a", to: "./assets/words/face.svg" },
+    "garden": { from: "1f3e1", to: "./assets/words/garden.svg" },
+    "cousin": { from: "1f9d1", to: "./assets/words/cousin.svg" },
+    "sit down": { from: "1fa91", to: "./assets/words/sit_down.svg" },
+    "close": { from: "1f6aa", to: "./assets/words/close.svg" }
+  };
+
+  // Keep any custom user-added words
     savedWords.forEach(function (w) {
       var cat = w.week === "12/11 (單複數/食物)" ? "12/11 單複數" : w.week === "12/16 (Phonics)" ? "12/16 Phonics" : w.week;
       var key = String(cat || "") + "::" + String(w.en || "").toLowerCase();
       if (!usedKeys[key] && w.en && w.zh) {
         var customArt = w.art || w.artType || "2b50";
-        if (String(w.en).trim().toLowerCase() === "desk" && customArt === "1f5a5") {
-          customArt = "./assets/words/desk.jpg";
+        var enLower = String(w.en).trim().toLowerCase();
+        var ov = LEGACY_ART_OVERRIDES[enLower];
+        if (ov && customArt === ov.from) {
+          customArt = ov.to;
         }
         result.push({
           id: w.id || "cust_" + Math.random().toString(36).slice(2, 8),

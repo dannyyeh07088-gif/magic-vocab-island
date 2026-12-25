@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs></defs>
+  <rect width="600" height="400" fill="#FEF9C3"/>
+  
+  <!-- golden highlight circle around the head -->
+  <circle cx="300" cy="192" r="142" fill="#FFFBEB" stroke="#F59E0B" stroke-width="6" stroke-dasharray="14 10"/>
+  <!-- shoulders (soft faded) -->
+  <path d="M206 382 C206 322 246 300 300 300 C354 300 394 322 394 382 Z" fill="#93C5FD" stroke="#6E5240" stroke-width="7" opacity="0.65"/>
+  <!-- neck -->
+  <rect x="276" y="274" width="48" height="44" rx="10" fill="#FDE6D2" stroke="#6E5240" stroke-width="6"/>
+  <!-- ears -->
+  <circle cx="196" cy="202" r="24" fill="#FDE6D2" stroke="#6E5240" stroke-width="7"/>
+  <circle cx="404" cy="202" r="24" fill="#FDE6D2" stroke="#6E5240" stroke-width="7"/>
+  <!-- head -->
+  <circle cx="300" cy="196" r="102" fill="#FDE6D2" stroke="#6E5240" stroke-width="7"/>
+  <!-- cute brown hair cap -->
+  <path d="M198 188 C196 112 246 82 304 82 C362 82 406 116 402 188 C384 156 350 140 318 148 C294 134 252 140 218 172 Z" fill="#78350F" stroke="#6E5240" stroke-width="7" stroke-linejoin="round"/>
+  <!-- calm subtle face features -->
+  <circle cx="264" cy="202" r="9" fill="#1E293B"/>
+  <circle cx="336" cy="202" r="9" fill="#1E293B"/>
+  <circle cx="238" cy="224" r="14" fill="#FDA4AF" opacity="0.55"/>
+  <circle cx="362" cy="224" r="14" fill="#FDA4AF" opacity="0.55"/>
+  <path d="M278 242 Q300 256 322 242" fill="none" stroke="#6E5240" stroke-width="6" stroke-linecap="round"/>
+
+</svg>

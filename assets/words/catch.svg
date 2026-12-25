@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs></defs>
+  <rect width="600" height="400" fill="#E0F2FE"/>
+  
+  <!-- ball motion arc dropping down -->
+  <path d="M300 44 L300 104" stroke="#38BDF8" stroke-width="7" stroke-dasharray="10 10" stroke-linecap="round"/>
+  <!-- red ball -->
+  <circle cx="300" cy="166" r="56" fill="#EF4444" stroke="#6E5240" stroke-width="7"/>
+  <path d="M262 146 Q296 122 332 140" fill="none" stroke="#FCA5A5" stroke-width="9" stroke-linecap="round"/>
+  <!-- left open catching hand -->
+  <path d="M128 242 C158 214 188 188 216 196 C236 202 224 226 210 236 L248 258 C264 268 260 296 238 298 L178 298 C148 298 130 278 128 242 Z" fill="#FDE6D2" stroke="#6E5240" stroke-width="7" stroke-linejoin="round"/>
+  <!-- right open catching hand -->
+  <path d="M472 242 C442 214 412 188 384 196 C364 202 376 226 390 236 L352 258 C336 268 340 296 362 298 L422 298 C452 298 470 278 472 242 Z" fill="#FDE6D2" stroke="#6E5240" stroke-width="7" stroke-linejoin="round"/>
+  <!-- sleeves -->
+  <rect x="78" y="246" width="66" height="60" rx="14" fill="#3B82F6" stroke="#6E5240" stroke-width="7"/>
+  <rect x="456" y="246" width="66" height="60" rx="14" fill="#3B82F6" stroke="#6E5240" stroke-width="7"/>
+  <!-- little pop impact sparks -->
+  <line x1="234" y1="138" x2="214" y2="122" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>
+  <line x1="366" y1="138" x2="386" y2="122" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>
+
+</svg>

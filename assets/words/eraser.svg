@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs></defs>
+  <rect width="600" height="400" fill="#FEF9C3"/>
+  
+  <ellipse cx="300" cy="316" rx="165" ry="18" fill="#EBDDA0" opacity="0.7"/>
+  <!-- faint pencil line partially erased -->
+  <path d="M95 292 Q155 280 210 292" fill="none" stroke="#94A3B8" stroke-width="6" stroke-linecap="round" opacity="0.45"/>
+  <path d="M88 308 Q135 298 180 307" fill="none" stroke="#94A3B8" stroke-width="5" stroke-linecap="round" opacity="0.35"/>
+  <!-- eraser body tilted -->
+  <g transform="rotate(-14 300 205)">
+    <!-- pink end -->
+    <rect x="175" y="140" width="110" height="122" rx="18" fill="#F9A8D4" stroke="#6E5240" stroke-width="7"/>
+    <!-- blue end -->
+    <rect x="330" y="140" width="102" height="122" rx="18" fill="#7DD3FC" stroke="#6E5240" stroke-width="7"/>
+    <!-- white paper sleeve -->
+    <rect x="242" y="136" width="136" height="130" rx="10" fill="#FFFFFF" stroke="#6E5240" stroke-width="7"/>
+    <rect x="256" y="148" width="108" height="22" rx="6" fill="#E0F2FE"/>
+    <rect x="256" y="232" width="108" height="22" rx="6" fill="#FCE7F3"/>
+    <!-- 3D bottom edge -->
+    <path d="M180 250 L424 250" stroke="#000" stroke-opacity="0.08" stroke-width="8" stroke-linecap="round"/>
+    <!-- soft highlight -->
+    <rect x="190" y="156" width="38" height="14" rx="7" fill="#FFFFFF" opacity="0.65"/>
+  </g>
+  <!-- eraser crumbs -->
+  <ellipse cx="168" cy="296" rx="10" ry="5" fill="#F472B6" transform="rotate(-12 168 296)"/>
+  <ellipse cx="195" cy="308" rx="8" ry="4" fill="#F472B6" transform="rotate(15 195 308)"/>
+  <ellipse cx="145" cy="304" rx="6" ry="3.5" fill="#F9A8D4"/>
+
+</svg>

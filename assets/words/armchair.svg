@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs></defs>
+  <rect width="600" height="400" fill="#F0F9FF"/>
+  
+  <ellipse cx="300" cy="340" rx="158" ry="16" fill="#CBD5E1" opacity="0.6"/>
+  <!-- wooden legs -->
+  <rect x="184" y="294" width="24" height="44" rx="6" fill="#92400E" stroke="#6E5240" stroke-width="6"/>
+  <rect x="392" y="294" width="24" height="44" rx="6" fill="#92400E" stroke="#6E5240" stroke-width="6"/>
+  <!-- plush backrest -->
+  <rect x="176" y="76" width="248" height="170" rx="46" fill="#FB7185" stroke="#6E5240" stroke-width="7"/>
+  <!-- backrest tufting button dimples -->
+  <circle cx="256" cy="144" r="6" fill="#BE123C"/>
+  <circle cx="344" cy="144" r="6" fill="#BE123C"/>
+  <!-- fluffy cushion -->
+  <rect x="200" y="216" width="200" height="58" rx="18" fill="#FDA4AF" stroke="#6E5240" stroke-width="7"/>
+  <!-- thick left & right armrests -->
+  <rect x="142" y="166" width="66" height="134" rx="28" fill="#E11D48" stroke="#6E5240" stroke-width="7"/>
+  <rect x="392" y="166" width="66" height="134" rx="28" fill="#E11D48" stroke="#6E5240" stroke-width="7"/>
+  <!-- lower apron -->
+  <rect x="174" y="266" width="252" height="42" rx="14" fill="#FB7185" stroke="#6E5240" stroke-width="7"/>
+  <!-- throw pillow -->
+  <rect x="218" y="156" width="76" height="64" rx="18" transform="rotate(-10 256 188)" fill="#FDE68A" stroke="#6E5240" stroke-width="6"/>
+
+</svg>

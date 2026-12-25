@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs></defs>
+  <rect width="600" height="400" fill="#FEF9C3"/>
+  
+  <!-- action starburst behind impact -->
+  <polygon points="366,120 384,158 426,148 398,180 428,214 384,206 368,244 352,206 310,214 340,180 310,148 352,158" fill="#FDE047" stroke="#F59E0B" stroke-width="5" stroke-linejoin="round"/>
+  <!-- swinging wooden bat -->
+  <g transform="rotate(-28 240 232)">
+    <path d="M104 232 C104 216 144 218 220 212 L338 198 C358 196 364 252 340 250 L220 242 C144 236 104 244 104 232 Z" fill="#F59E0B" stroke="#6E5240" stroke-width="7" stroke-linejoin="round"/>
+    <rect x="98" y="216" width="44" height="32" rx="10" fill="#3B82F6" stroke="#6E5240" stroke-width="6"/>
+  </g>
+  <!-- motion swooshes -->
+  <path d="M148 286 Q210 318 292 288" fill="none" stroke="#94A3B8" stroke-width="7" stroke-linecap="round" stroke-dasharray="14 10"/>
+  <!-- ball flying away -->
+  <circle cx="446" cy="148" r="38" fill="#FFFFFF" stroke="#6E5240" stroke-width="7"/>
+  <path d="M424 124 Q442 148 424 174" fill="none" stroke="#EF4444" stroke-width="5" stroke-linecap="round"/>
+  <path d="M468 124 Q450 148 468 174" fill="none" stroke="#EF4444" stroke-width="5" stroke-linecap="round"/>
+  <line x1="402" y1="168" x2="378" y2="180" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>
+
+</svg>

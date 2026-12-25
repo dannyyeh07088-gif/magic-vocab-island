@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs></defs>
+  <rect width="600" height="400" fill="#E0F2FE"/>
+  
+  <rect y="310" width="600" height="90" fill="#BBF7D0"/>
+  <!-- bold leftward pull arrow above -->
+  <path d="M402 68 L272 68" stroke="#EF4444" stroke-width="14" stroke-linecap="round"/>
+  <polygon points="236,68 286,40 286,96" fill="#EF4444" stroke="#6E5240" stroke-width="4" stroke-linejoin="round"/>
+  <!-- thick rope running across right -->
+  <line x1="202" y1="224" x2="460" y2="224" stroke="#D97706" stroke-width="18" stroke-linecap="round"/>
+  <line x1="202" y1="224" x2="460" y2="224" stroke="#FDE68A" stroke-width="6" stroke-dasharray="16 14"/>
+  <!-- heavy wooden crate sitting squarely on floor -->
+  <rect x="444" y="186" width="112" height="126" rx="12" fill="#F59E0B" stroke="#6E5240" stroke-width="7"/>
+  <line x1="444" y1="228" x2="556" y2="228" stroke="#6E5240" stroke-width="5"/>
+  <line x1="444" y1="270" x2="556" y2="270" stroke="#6E5240" stroke-width="5"/>
+  <!-- cute child leaning back pulling left -->
+  <g transform="rotate(-16 218 248)">
+    <!-- legs -->
+    <path d="M214 262 L188 318" stroke="#6E5240" stroke-width="18" stroke-linecap="round"/>
+    <path d="M214 262 L188 318" stroke="#3B82F6" stroke-width="10" stroke-linecap="round"/>
+    <path d="M234 262 L262 318" stroke="#6E5240" stroke-width="18" stroke-linecap="round"/>
+    <path d="M234 262 L262 318" stroke="#3B82F6" stroke-width="10" stroke-linecap="round"/>
+    <!-- torso -->
+    <rect x="196" y="188" width="52" height="82" rx="22" fill="#FB7185" stroke="#6E5240" stroke-width="7"/>
+    <!-- arms reaching right to hold rope -->
+    <path d="M236 214 L308 232" stroke="#FDE6D2" stroke-width="16" stroke-linecap="round"/>
+    <circle cx="308" cy="232" r="12" fill="#FDE6D2" stroke="#6E5240" stroke-width="5"/>
+    <!-- head -->
+    <circle cx="222" cy="148" r="36" fill="#FDE6D2" stroke="#6E5240" stroke-width="7"/>
+    <path d="M186 144 C188 106 258 104 258 144 Z" fill="#78350F" stroke="#6E5240" stroke-width="5"/>
+    <circle cx="238" cy="146" r="4.5" fill="#1E293B"/>
+    <path d="M232 164 Q240 158 248 164" fill="none" stroke="#6E5240" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+</svg>

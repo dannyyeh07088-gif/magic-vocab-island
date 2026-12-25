@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs></defs>
+  <rect width="600" height="400" fill="#FEFCE8"/>
+  
+  <ellipse cx="300" cy="348" rx="115" ry="14" fill="#E9E2BA"/>
+  <!-- shirt body & sleeves -->
+  <path d="M226 76 L374 76 L464 132 L430 202 L386 172 L386 334 L214 334 L214 172 L170 202 L136 132 Z" fill="#93C5FD" stroke="#6E5240" stroke-width="7" stroke-linejoin="round"/>
+  <!-- collar flaps (no tie!) -->
+  <path d="M242 74 L300 120 L264 136 L222 86 Z" fill="#DBEAFE" stroke="#6E5240" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M358 74 L300 120 L336 136 L378 86 Z" fill="#DBEAFE" stroke="#6E5240" stroke-width="6" stroke-linejoin="round"/>
+  <!-- button placket & buttons -->
+  <line x1="300" y1="120" x2="300" y2="334" stroke="#6E5240" stroke-width="5"/>
+  <circle cx="300" cy="158" r="7" fill="#FFFFFF" stroke="#6E5240" stroke-width="4"/>
+  <circle cx="300" cy="202" r="7" fill="#FFFFFF" stroke="#6E5240" stroke-width="4"/>
+  <circle cx="300" cy="246" r="7" fill="#FFFFFF" stroke="#6E5240" stroke-width="4"/>
+  <circle cx="300" cy="290" r="7" fill="#FFFFFF" stroke="#6E5240" stroke-width="4"/>
+  <!-- chest pocket -->
+  <path d="M326 176 L368 176 L368 214 L347 224 L326 214 Z" fill="#BFDBFE" stroke="#6E5240" stroke-width="5" stroke-linejoin="round"/>
+
+</svg>

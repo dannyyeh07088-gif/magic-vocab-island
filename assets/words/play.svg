@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs></defs>
+  <rect width="600" height="400" fill="#FFFBEB"/>
+  
+  <ellipse cx="300" cy="336" rx="200" ry="18" fill="#FDE68A"/>
+  <!-- bouncy striped ball -->
+  <circle cx="176" cy="264" r="58" fill="#38BDF8" stroke="#6E5240" stroke-width="7"/>
+  <path d="M130 228 Q176 264 222 228" fill="none" stroke="#FDE047" stroke-width="14"/>
+  <path d="M126 292 Q176 264 226 292" fill="none" stroke="#FB7185" stroke-width="14"/>
+  <!-- wooden building blocks (no letters!) -->
+  <rect x="256" y="256" width="76" height="72" rx="10" fill="#FB7185" stroke="#6E5240" stroke-width="7"/>
+  <circle cx="294" cy="292" r="16" fill="#FFFFFF" opacity="0.6"/>
+  <rect x="344" y="256" width="76" height="72" rx="10" fill="#4ADE80" stroke="#6E5240" stroke-width="7"/>
+  <polygon points="382,272 404,310 360,310" fill="#FFFFFF" opacity="0.6"/>
+  <rect x="300" y="182" width="76" height="72" rx="10" fill="#FACC15" stroke="#6E5240" stroke-width="7"/>
+  <rect x="322" y="204" width="32" height="32" rx="6" fill="#FFFFFF" opacity="0.6"/>
+  <!-- cute pinwheel -->
+  <line x1="472" y1="162" x2="472" y2="332" stroke="#D97706" stroke-width="10" stroke-linecap="round"/>
+  <path d="M472 162 L442 120 Q472 104 492 132 Z" fill="#F472B6" stroke="#6E5240" stroke-width="5"/>
+  <path d="M472 162 L516 132 Q530 162 502 182 Z" fill="#38BDF8" stroke="#6E5240" stroke-width="5"/>
+  <path d="M472 162 L502 204 Q472 220 452 192 Z" fill="#4ADE80" stroke="#6E5240" stroke-width="5"/>
+  <path d="M472 162 L428 192 Q414 162 442 142 Z" fill="#FACC15" stroke="#6E5240" stroke-width="5"/>
+  <circle cx="472" cy="162" r="10" fill="#FFFFFF" stroke="#6E5240" stroke-width="4"/>
+
+</svg>

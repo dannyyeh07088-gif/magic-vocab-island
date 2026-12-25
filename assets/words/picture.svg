@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs></defs>
+  <rect width="600" height="400" fill="#F1F5F9"/>
+  
+  <g transform="rotate(-5 300 200)">
+    <!-- drop shadow -->
+    <rect x="176" y="64" width="268" height="296" rx="14" fill="#CBD5E1" opacity="0.6"/>
+    <!-- white polaroid frame -->
+    <rect x="164" y="50" width="268" height="296" rx="14" fill="#FFFFFF" stroke="#6E5240" stroke-width="7"/>
+    <!-- photo sky -->
+    <rect x="184" y="70" width="228" height="206" rx="6" fill="#7DD3FC" stroke="#6E5240" stroke-width="5"/>
+    <!-- sun & clouds -->
+    <circle cx="352" cy="122" r="28" fill="#FDE047"/>
+    <ellipse cx="242" cy="118" rx="30" ry="16" fill="#FFFFFF"/>
+    <ellipse cx="268" cy="112" rx="22" ry="14" fill="#FFFFFF"/>
+    <!-- hills -->
+    <path d="M184 238 Q254 170 330 238 Z" fill="#4ADE80"/>
+    <path d="M254 246 Q336 168 412 246 Z" fill="#22C55E"/>
+    <rect x="184" y="236" width="228" height="40" fill="#86EFAC"/>
+    <!-- tiny pine tree -->
+    <rect x="234" y="220" width="12" height="22" fill="#92400E"/>
+    <polygon points="240,174 214,224 266,224" fill="#15803D"/>
+  </g>
+
+</svg>

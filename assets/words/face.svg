@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs></defs>
+  <rect width="600" height="400" fill="#F0FDF4"/>
+  
+  <circle cx="300" cy="200" r="144" fill="#FFFFFF" stroke="#4ADE80" stroke-width="5" opacity="0.7"/>
+  <!-- ears -->
+  <circle cx="192" cy="208" r="24" fill="#FDE6D2" stroke="#6E5240" stroke-width="7"/>
+  <circle cx="408" cy="208" r="24" fill="#FDE6D2" stroke="#6E5240" stroke-width="7"/>
+  <!-- round face -->
+  <circle cx="300" cy="204" r="110" fill="#FDE6D2" stroke="#6E5240" stroke-width="7"/>
+  <!-- hair bangs only at top edge -->
+  <path d="M198 168 C210 92 260 76 300 76 C340 76 390 92 402 168 C374 134 342 128 300 132 C258 128 226 134 198 168 Z" fill="#92400E" stroke="#6E5240" stroke-width="6"/>
+  <!-- eyebrows -->
+  <path d="M242 178 Q260 170 276 178" fill="none" stroke="#6E5240" stroke-width="6" stroke-linecap="round"/>
+  <path d="M324 178 Q340 170 358 178" fill="none" stroke="#6E5240" stroke-width="6" stroke-linecap="round"/>
+  <!-- eyes -->
+  <circle cx="258" cy="202" r="10" fill="#1E293B"/>
+  <circle cx="254" cy="198" r="3" fill="#FFFFFF"/>
+  <circle cx="342" cy="202" r="10" fill="#1E293B"/>
+  <circle cx="338" cy="198" r="3" fill="#FFFFFF"/>
+  <!-- cute nose -->
+  <path d="M300 206 Q308 224 294 228" fill="none" stroke="#6E5240" stroke-width="5" stroke-linecap="round"/>
+  <!-- rosy cheeks -->
+  <ellipse cx="234" cy="236" rx="18" ry="11" fill="#FDA4AF" opacity="0.6"/>
+  <ellipse cx="366" cy="236" rx="18" ry="11" fill="#FDA4AF" opacity="0.6"/>
+  <!-- calm closed mouth -->
+  <path d="M282 256 L318 256" stroke="#6E5240" stroke-width="6" stroke-linecap="round"/>
+
+</svg>

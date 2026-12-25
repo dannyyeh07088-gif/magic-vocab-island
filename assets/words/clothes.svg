@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs></defs>
+  <rect width="600" height="400" fill="#E0F2FE"/>
+  
+  <path d="M0 100 Q300 132 600 100" fill="none" stroke="#6E5240" stroke-width="6"/>
+  <!-- green t-shirt -->
+  <g transform="translate(88,118)">
+    <path d="M22 0 L86 0 L108 32 L86 48 L78 36 L78 122 L30 122 L30 36 L22 48 L0 32 Z" fill="#4ADE80" stroke="#6E5240" stroke-width="6" stroke-linejoin="round"/>
+    <rect x="38" y="-12" width="10" height="22" rx="3" fill="#D97706" stroke="#6E5240" stroke-width="3.5"/>
+    <rect x="64" y="-12" width="10" height="22" rx="3" fill="#D97706" stroke="#6E5240" stroke-width="3.5"/>
+  </g>
+  <!-- pink dress -->
+  <g transform="translate(222,126)">
+    <path d="M26 0 L74 0 L72 48 L100 144 L0 144 L28 48 Z" fill="#F472B6" stroke="#6E5240" stroke-width="6" stroke-linejoin="round"/>
+    <line x1="28" y1="48" x2="72" y2="48" stroke="#FFFFFF" stroke-width="6"/>
+    <rect x="32" y="-12" width="10" height="22" rx="3" fill="#D97706" stroke="#6E5240" stroke-width="3.5"/>
+    <rect x="58" y="-12" width="10" height="22" rx="3" fill="#D97706" stroke="#6E5240" stroke-width="3.5"/>
+  </g>
+  <!-- blue pants -->
+  <g transform="translate(348,124)">
+    <path d="M6 0 L86 0 L92 146 L54 146 L46 60 L38 146 L0 146 Z" fill="#60A5FA" stroke="#6E5240" stroke-width="6" stroke-linejoin="round"/>
+    <rect x="18" y="-12" width="10" height="22" rx="3" fill="#D97706" stroke="#6E5240" stroke-width="3.5"/>
+    <rect x="62" y="-12" width="10" height="22" rx="3" fill="#D97706" stroke="#6E5240" stroke-width="3.5"/>
+  </g>
+  <!-- yellow sock -->
+  <g transform="translate(468,118)">
+    <path d="M8 0 L42 0 L42 62 C58 68 62 96 42 102 L14 102 C2 102 2 84 8 78 Z" fill="#FDE047" stroke="#6E5240" stroke-width="6" stroke-linejoin="round"/>
+    <rect x="20" y="-12" width="10" height="22" rx="3" fill="#D97706" stroke="#6E5240" stroke-width="3.5"/>
+  </g>
+
+</svg>

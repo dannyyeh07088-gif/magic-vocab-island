@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs></defs>
+  <rect width="600" height="400" fill="#E0F2FE"/>
+  
+  <rect y="290" width="600" height="110" fill="#DCFCE7"/>
+  <!-- golden spotlight ring centered cleanly around the wagging tail -->
+  <circle cx="388" cy="176" r="78" fill="#FEF08A" stroke="#F59E0B" stroke-width="6" stroke-dasharray="14 10" opacity="0.9"/>
+  <!-- playful wag lines -->
+  <path d="M438 124 Q456 150 450 184" fill="none" stroke="#F59E0B" stroke-width="7" stroke-linecap="round"/>
+  <path d="M352 120 Q334 140 332 168" fill="none" stroke="#F59E0B" stroke-width="7" stroke-linecap="round"/>
+  <!-- puppy body -->
+  <ellipse cx="268" cy="242" rx="108" ry="62" fill="#FDE6D2" stroke="#6E5240" stroke-width="7"/>
+  <!-- legs -->
+  <rect x="190" y="268" width="32" height="62" rx="14" fill="#FDE6D2" stroke="#6E5240" stroke-width="6"/>
+  <rect x="302" y="268" width="34" height="62" rx="14" fill="#FDE6D2" stroke="#6E5240" stroke-width="6"/>
+  <!-- head peeking left -->
+  <circle cx="176" cy="180" r="56" fill="#FDE6D2" stroke="#6E5240" stroke-width="7"/>
+  <ellipse cx="144" cy="188" rx="18" ry="34" fill="#B45309" stroke="#6E5240" stroke-width="6" transform="rotate(14 144 188)"/>
+  <circle cx="164" cy="170" r="6" fill="#1E293B"/>
+  <circle cx="136" cy="182" r="7" fill="#1E293B"/>
+  <!-- brown patch on back -->
+  <ellipse cx="255" cy="212" rx="44" ry="26" fill="#D97706" opacity="0.55"/>
+  <!-- HERO fluffy wagging tail -->
+  <path d="M362 222 C398 205 426 168 416 126 C412 108 388 110 382 132 C376 156 366 178 346 198 Z" fill="#D97706" stroke="#6E5240" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M398 122 C402 110 416 116 414 132 C404 138 394 134 398 122 Z" fill="#FFFFFF"/>
+
+</svg>

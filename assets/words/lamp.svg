@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs></defs>
+  <rect width="600" height="400" fill="#EEF2FF"/>
+  
+  <ellipse cx="300" cy="340" rx="115" ry="14" fill="#CBD5E1" opacity="0.6"/>
+  <!-- soft warm glow cone -->
+  <polygon points="200,206 400,206 476,320 124,320" fill="#FEF08A" opacity="0.45"/>
+  <!-- base & stand -->
+  <ellipse cx="300" cy="332" rx="86" ry="18" fill="#7DD3FC" stroke="#6E5240" stroke-width="7"/>
+  <rect x="286" y="206" width="28" height="124" rx="10" fill="#F59E0B" stroke="#6E5240" stroke-width="7"/>
+  <!-- pull chain -->
+  <line x1="344" y1="206" x2="344" y2="254" stroke="#6E5240" stroke-width="4" stroke-dasharray="4 4"/>
+  <circle cx="344" cy="258" r="8" fill="#FDE047" stroke="#6E5240" stroke-width="4"/>
+  <!-- lampshade -->
+  <path d="M220 74 L380 74 L424 206 L176 206 Z" fill="#FDE68A" stroke="#6E5240" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M262 74 L244 206" stroke="#F59E0B" stroke-width="4" opacity="0.5"/>
+  <path d="M338 74 L356 206" stroke="#F59E0B" stroke-width="4" opacity="0.5"/>
+  <ellipse cx="300" cy="74" rx="80" ry="12" fill="#FEF3C7" stroke="#6E5240" stroke-width="6"/>
+
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs></defs>
+  <rect width="600" height="400" fill="#FEF9C3"/>
+  
+  <ellipse cx="300" cy="272" rx="210" ry="96" fill="#E9DFAC"/>
+  <!-- ceramic plate -->
+  <ellipse cx="300" cy="242" rx="205" ry="90" fill="#FFFFFF" stroke="#6E5240" stroke-width="7"/>
+  <ellipse cx="300" cy="242" rx="154" ry="62" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="4"/>
+  <!-- three plump sausages with cute grill marks -->
+  <g transform="rotate(-14 275 190)">
+    <rect x="152" y="156" width="232" height="58" rx="29" fill="#B45309" stroke="#6E5240" stroke-width="7"/>
+    <path d="M198 164 L208 186 M246 164 L256 186 M294 164 L304 186 M340 164 L348 184" stroke="#78350F" stroke-width="6" stroke-linecap="round"/>
+    <rect x="180" y="170" width="96" height="10" rx="5" fill="#FDBA74" opacity="0.5"/>
+  </g>
+  <g transform="rotate(8 325 248)">
+    <rect x="200" y="218" width="236" height="60" rx="30" fill="#C2410C" stroke="#6E5240" stroke-width="7"/>
+    <path d="M248 226 L258 248 M296 226 L306 248 M344 226 L354 248 M390 226 L398 246" stroke="#7C2D12" stroke-width="6" stroke-linecap="round"/>
+    <rect x="230" y="232" width="102" height="10" rx="5" fill="#FDBA74" opacity="0.5"/>
+  </g>
+  <!-- cute green parsley leaf -->
+  <circle cx="192" cy="272" r="14" fill="#4ADE80" stroke="#6E5240" stroke-width="4"/>
+  <circle cx="212" cy="264" r="12" fill="#22C55E" stroke="#6E5240" stroke-width="4"/>
+
+</svg>

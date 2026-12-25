@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs></defs>
+  <rect width="600" height="400" fill="#FCE7F3"/>
+  
+  <ellipse cx="300" cy="332" rx="142" ry="18" fill="#FBCFE8"/>
+  <!-- glowing stars rising out -->
+  <path d="M300 92 L310 116 L336 118 L316 134 L322 160 L300 146 L278 160 L284 134 L264 118 L290 116 Z" fill="#FACC15" stroke="#D97706" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="238" cy="146" r="10" fill="#38BDF8"/>
+  <circle cx="368" cy="152" r="9" fill="#4ADE80"/>
+  <circle cx="352" cy="108" r="7" fill="#FB7185"/>
+  <circle cx="255" cy="105" r="7" fill="#A78BFA"/>
+  <!-- tilted open lid -->
+  <g transform="rotate(-24 195 162)">
+    <rect x="172" y="132" width="218" height="44" rx="10" fill="#FB7185" stroke="#6E5240" stroke-width="7"/>
+    <rect x="262" y="132" width="38" height="44" fill="#FDE047" stroke="#6E5240" stroke-width="5"/>
+    <path d="M281 132 C256 88 228 106 250 132 Z" fill="#FDE047" stroke="#6E5240" stroke-width="5"/>
+    <path d="M281 132 C306 88 334 106 312 132 Z" fill="#FDE047" stroke="#6E5240" stroke-width="5"/>
+  </g>
+  <!-- open dark inside rim -->
+  <ellipse cx="300" cy="212" rx="102" ry="18" fill="#881337" opacity="0.5"/>
+  <!-- box body -->
+  <rect x="196" y="210" width="208" height="122" rx="12" fill="#FDA4AF" stroke="#6E5240" stroke-width="7"/>
+  <rect x="281" y="210" width="38" height="122" fill="#FDE047" stroke="#6E5240" stroke-width="6"/>
+  <!-- upward motion arcs -->
+  <path d="M210 198 Q182 152 212 110" fill="none" stroke="#F59E0B" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round"/>
+
+</svg>

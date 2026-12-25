@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs></defs>
+  <rect width="600" height="400" fill="#FEF9C3"/>
+  
+  <ellipse cx="300" cy="340" rx="200" ry="14" fill="#E9DFAC"/>
+  <!-- legs -->
+  <path d="M168 294 L144 344" stroke="#B45309" stroke-width="18" stroke-linecap="round"/>
+  <path d="M432 294 L456 344" stroke="#B45309" stroke-width="18" stroke-linecap="round"/>
+  <!-- wooden frame -->
+  <rect x="108" y="64" width="384" height="236" rx="18" fill="#D97706" stroke="#6E5240" stroke-width="7"/>
+  <!-- green chalkboard surface -->
+  <rect x="128" y="84" width="344" height="196" rx="8" fill="#15803D" stroke="#6E5240" stroke-width="5"/>
+  <!-- soft chalk sheen & cute chalk doodles (no text!) -->
+  <path d="M148 112 L212 112" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.28"/>
+  <circle cx="242" cy="182" r="28" fill="none" stroke="#FDE047" stroke-width="6" stroke-dasharray="10 6" opacity="0.7"/>
+  <polygon points="366,144 388,200 344,200" fill="none" stroke="#BAE6FD" stroke-width="6" stroke-linejoin="round" opacity="0.75"/>
+  <!-- chalk tray -->
+  <rect x="98" y="286" width="404" height="22" rx="8" fill="#B45309" stroke="#6E5240" stroke-width="6"/>
+  <!-- chalk sticks & eraser -->
+  <rect x="166" y="274" width="46" height="12" rx="5" fill="#FFFFFF" stroke="#6E5240" stroke-width="3.5"/>
+  <rect x="224" y="274" width="38" height="12" rx="5" fill="#FDE047" stroke="#6E5240" stroke-width="3.5"/>
+  <rect x="372" y="266" width="60" height="20" rx="5" fill="#F97316" stroke="#6E5240" stroke-width="4"/>
+
+</svg>

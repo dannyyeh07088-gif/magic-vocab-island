@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs></defs>
+  <rect width="600" height="400" fill="#EEF2FF"/>
+  
+  <!-- white sheet of paper -->
+  <rect x="86" y="74" width="428" height="252" rx="16" fill="#FFFFFF" stroke="#6E5240" stroke-width="7"/>
+  <!-- faint ruled dots -->
+  <circle cx="140" cy="212" r="10" fill="#EF4444"/>
+  <!-- bold straight blue line -->
+  <line x1="140" y1="212" x2="404" y2="212" stroke="#3B82F6" stroke-width="14" stroke-linecap="round"/>
+  <!-- cute pencil drawing the end of the line -->
+  <g transform="translate(404, 212) rotate(-38)">
+    <polygon points="0,0 24,-12 24,12" fill="#FDE6D2" stroke="#6E5240" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="0,0 10,-5 10,5" fill="#1E293B"/>
+    <rect x="24" y="-13" width="126" height="26" fill="#FACC15" stroke="#6E5240" stroke-width="5"/>
+    <line x1="24" y1="-4" x2="150" y2="-4" stroke="#EAB308" stroke-width="4"/>
+    <rect x="150" y="-13" width="18" height="26" fill="#E2E8F0" stroke="#6E5240" stroke-width="5"/>
+    <rect x="168" y="-13" width="24" height="26" rx="6" fill="#F472B6" stroke="#6E5240" stroke-width="5"/>
+  </g>
+
+</svg>

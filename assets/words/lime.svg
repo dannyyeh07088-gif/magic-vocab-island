@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs></defs>
+  <rect width="600" height="400" fill="#FEFCE8"/>
+  
+  <ellipse cx="298" cy="316" rx="170" ry="20" fill="#E9E5C5"/>
+  <!-- cute leaf with stem -->
+  <path d="M224 136 L232 98" stroke="#6E5240" stroke-width="6" stroke-linecap="round"/>
+  <path d="M232 114 C252 68 302 68 308 106 C276 128 248 126 232 114 Z" fill="#4ADE80" stroke="#6E5240" stroke-width="6" stroke-linejoin="round"/>
+  <line x1="238" y1="110" x2="288" y2="96" stroke="#15803D" stroke-width="4" stroke-linecap="round"/>
+  <!-- whole lime -->
+  <ellipse cx="228" cy="218" rx="108" ry="86" transform="rotate(-18 228 218)" fill="#22C55E" stroke="#6E5240" stroke-width="7"/>
+  <path d="M168 178 Q205 151 258 161" fill="none" stroke="#BBF7D0" stroke-width="10" stroke-linecap="round" opacity="0.7"/>
+  <circle cx="136" cy="242" r="10" fill="#22C55E"/>
+  <circle cx="168" cy="255" r="4" fill="#15803D" opacity="0.5"/>
+  <circle cx="204" cy="267" r="4" fill="#15803D" opacity="0.5"/>
+  <circle cx="242" cy="241" r="4" fill="#15803D" opacity="0.5"/>
+  <!-- sliced lime half -->
+  <g transform="translate(366, 232) rotate(-8)">
+    <circle cx="0" cy="0" r="88" fill="#16A34A" stroke="#6E5240" stroke-width="7"/>
+    <circle cx="0" cy="0" r="76" fill="#F0FDF4"/>
+    <circle cx="0" cy="0" r="66" fill="#84CC16"/>
+    <!-- segments -->
+    <g stroke="#F0FDF4" stroke-width="7" stroke-linecap="round">
+      <line x1="0" y1="-68" x2="0" y2="68"/>
+      <line x1="-68" y1="0" x2="68" y2="0"/>
+      <line x1="-48" y1="-48" x2="48" y2="48"/>
+      <line x1="-48" y1="48" x2="48" y2="-48"/>
+    </g>
+    <circle cx="0" cy="0" r="9" fill="#F0FDF4"/>
+  </g>
+
+</svg>

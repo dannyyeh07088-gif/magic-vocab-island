@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs></defs>
+  <rect width="600" height="400" fill="#FFF7ED"/>
+  
+  <rect y="278" width="600" height="122" fill="#FED7AA"/>
+  <!-- pendant hanging light -->
+  <line x1="300" y1="0" x2="300" y2="82" stroke="#6E5240" stroke-width="6"/>
+  <path d="M242 126 C242 74 358 74 358 126 Z" fill="#FDE047" stroke="#6E5240" stroke-width="6"/>
+  <circle cx="300" cy="128" r="14" fill="#FFFFFF" stroke="#6E5240" stroke-width="5"/>
+  <!-- left chair -->
+  <rect x="108" y="182" width="22" height="148" rx="8" fill="#B45309" stroke="#6E5240" stroke-width="6"/>
+  <rect x="108" y="246" width="84" height="22" rx="8" fill="#D97706" stroke="#6E5240" stroke-width="6"/>
+  <rect x="170" y="264" width="18" height="66" rx="6" fill="#92400E" stroke="#6E5240" stroke-width="5"/>
+  <!-- right chair -->
+  <rect x="470" y="182" width="22" height="148" rx="8" fill="#B45309" stroke="#6E5240" stroke-width="6"/>
+  <rect x="408" y="246" width="84" height="22" rx="8" fill="#D97706" stroke="#6E5240" stroke-width="6"/>
+  <rect x="412" y="264" width="18" height="66" rx="6" fill="#92400E" stroke="#6E5240" stroke-width="5"/>
+  <!-- dining table -->
+  <rect x="180" y="218" width="240" height="26" rx="10" fill="#F59E0B" stroke="#6E5240" stroke-width="7"/>
+  <rect x="206" y="244" width="22" height="88" rx="6" fill="#B45309" stroke="#6E5240" stroke-width="6"/>
+  <rect x="372" y="244" width="22" height="88" rx="6" fill="#B45309" stroke="#6E5240" stroke-width="6"/>
+  <!-- bowl of apples on table -->
+  <circle cx="288" cy="196" r="15" fill="#EF4444" stroke="#6E5240" stroke-width="4"/>
+  <circle cx="312" cy="196" r="15" fill="#FB923C" stroke="#6E5240" stroke-width="4"/>
+  <path d="M262 200 C268 220 332 220 338 200 Z" fill="#FFFFFF" stroke="#6E5240" stroke-width="5"/>
+
+</svg>

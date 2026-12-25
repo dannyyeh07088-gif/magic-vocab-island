@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs></defs>
+  <rect width="600" height="400" fill="#FEF3C7"/>
+  
+  <!-- walls -->
+  <polygon points="0,0 300,0 300,260 0,340" fill="#FFFBEB"/>
+  <polygon points="300,0 600,0 600,340 300,260" fill="#E0F2FE"/>
+  <!-- corner seam -->
+  <line x1="300" y1="0" x2="300" y2="260" stroke="#CBD5E1" stroke-width="5"/>
+  <!-- wooden floor -->
+  <polygon points="0,340 300,260 600,340 600,400 0,400" fill="#FCD34D" stroke="#6E5240" stroke-width="5"/>
+  <!-- baseboard -->
+  <polygon points="0,322 300,244 300,260 0,340" fill="#FFFFFF" stroke="#6E5240" stroke-width="4"/>
+  <polygon points="300,244 600,322 600,340 300,260" fill="#FFFFFF" stroke="#6E5240" stroke-width="4"/>
+  <!-- window on left wall -->
+  <polygon points="92,84 226,64 226,184 92,216" fill="#BAE6FD" stroke="#6E5240" stroke-width="7" stroke-linejoin="round"/>
+  <line x1="159" y1="74" x2="159" y2="200" stroke="#FFFFFF" stroke-width="7"/>
+  <line x1="92" y1="150" x2="226" y2="124" stroke="#FFFFFF" stroke-width="7"/>
+  <!-- framed picture on right wall -->
+  <polygon points="376,94 494,116 494,200 376,184" fill="#FFFFFF" stroke="#6E5240" stroke-width="6" stroke-linejoin="round"/>
+  <polygon points="388,108 482,126 482,188 388,176" fill="#FBCFE8"/>
+  <!-- cozy oval rug in center -->
+  <ellipse cx="300" cy="340" rx="138" ry="34" fill="#FDA4AF" stroke="#6E5240" stroke-width="5"/>
+  <ellipse cx="300" cy="340" rx="102" ry="22" fill="#FECDD3"/>
+  <!-- potted plant in corner -->
+  <rect x="278" y="238" width="44" height="42" rx="6" fill="#EA580C" stroke="#6E5240" stroke-width="5"/>
+  <ellipse cx="284" cy="216" rx="18" ry="28" fill="#4ADE80" stroke="#6E5240" stroke-width="5" transform="rotate(-24 284 216)"/>
+  <ellipse cx="316" cy="212" rx="18" ry="28" fill="#22C55E" stroke="#6E5240" stroke-width="5" transform="rotate(24 316 212)"/>
+
+</svg>

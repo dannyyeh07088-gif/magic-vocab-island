@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs></defs>
+  <rect width="600" height="400" fill="#FFF7ED"/>
+  
+  <rect y="330" width="600" height="70" fill="#FED7AA"/>
+  <!-- doorway frame -->
+  <rect x="210" y="54" width="180" height="282" rx="10" fill="#475569" stroke="#6E5240" stroke-width="7"/>
+  <!-- bright light crack left edge -->
+  <rect x="218" y="64" width="38" height="264" fill="#FEF08A"/>
+  <!-- closing door panel angled slightly into frame -->
+  <polygon points="256,74 382,64 382,328 256,318" fill="#FB923C" stroke="#6E5240" stroke-width="7" stroke-linejoin="round"/>
+  <rect x="278" y="96" width="84" height="90" rx="8" fill="#FDBA74" stroke="#6E5240" stroke-width="4"/>
+  <rect x="278" y="208" width="84" height="90" rx="8" fill="#FDBA74" stroke="#6E5240" stroke-width="4"/>
+  <circle cx="276" cy="202" r="10" fill="#FDE047" stroke="#6E5240" stroke-width="4"/>
+  <!-- clear closing arrow pushing door shut to the left -->
+  <path d="M476 196 Q436 164 396 184" fill="none" stroke="#EF4444" stroke-width="14" stroke-linecap="round"/>
+  <polygon points="366,198 412,158 422,208" fill="#EF4444" stroke="#6E5240" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M126 196 Q166 164 198 184" fill="none" stroke="#EF4444" stroke-width="14" stroke-linecap="round" opacity="0.25"/>
+
+</svg>

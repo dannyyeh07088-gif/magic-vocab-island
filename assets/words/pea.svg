@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs></defs>
+  <rect width="600" height="400" fill="#ECFDF5"/>
+  
+  <ellipse cx="300" cy="322" rx="150" ry="18" fill="#CBE5D3"/>
+  <!-- spoon handle -->
+  <path d="M352 178 L452 98" stroke="#CBD5E1" stroke-width="18" stroke-linecap="round"/>
+  <path d="M352 178 L452 98" stroke="#6E5240" stroke-width="6" stroke-linecap="round" opacity="0.35"/>
+  <!-- peas piled high -->
+  <circle cx="225" cy="215" r="18" fill="#84CC16" stroke="#6E5240" stroke-width="4.5"/><circle cx="220" cy="210" r="5" fill="#DCFCE7" opacity="0.85"/><circle cx="255" cy="210" r="18" fill="#84CC16" stroke="#6E5240" stroke-width="4.5"/><circle cx="250" cy="205" r="5" fill="#DCFCE7" opacity="0.85"/><circle cx="285" cy="205" r="18" fill="#84CC16" stroke="#6E5240" stroke-width="4.5"/><circle cx="280" cy="200" r="5" fill="#DCFCE7" opacity="0.85"/><circle cx="315" cy="207" r="18" fill="#84CC16" stroke="#6E5240" stroke-width="4.5"/><circle cx="310" cy="202" r="5" fill="#DCFCE7" opacity="0.85"/><circle cx="345" cy="212" r="18" fill="#84CC16" stroke="#6E5240" stroke-width="4.5"/><circle cx="340" cy="207" r="5" fill="#DCFCE7" opacity="0.85"/><circle cx="375" cy="216" r="18" fill="#84CC16" stroke="#6E5240" stroke-width="4.5"/><circle cx="370" cy="211" r="5" fill="#DCFCE7" opacity="0.85"/><circle cx="240" cy="192" r="18" fill="#84CC16" stroke="#6E5240" stroke-width="4.5"/><circle cx="235" cy="187" r="5" fill="#DCFCE7" opacity="0.85"/><circle cx="270" cy="185" r="18" fill="#84CC16" stroke="#6E5240" stroke-width="4.5"/><circle cx="265" cy="180" r="5" fill="#DCFCE7" opacity="0.85"/><circle cx="300" cy="182" r="18" fill="#84CC16" stroke="#6E5240" stroke-width="4.5"/><circle cx="295" cy="177" r="5" fill="#DCFCE7" opacity="0.85"/><circle cx="330" cy="185" r="18" fill="#84CC16" stroke="#6E5240" stroke-width="4.5"/><circle cx="325" cy="180" r="5" fill="#DCFCE7" opacity="0.85"/><circle cx="360" cy="193" r="18" fill="#84CC16" stroke="#6E5240" stroke-width="4.5"/><circle cx="355" cy="188" r="5" fill="#DCFCE7" opacity="0.85"/><circle cx="258" cy="167" r="18" fill="#84CC16" stroke="#6E5240" stroke-width="4.5"/><circle cx="253" cy="162" r="5" fill="#DCFCE7" opacity="0.85"/><circle cx="288" cy="162" r="18" fill="#84CC16" stroke="#6E5240" stroke-width="4.5"/><circle cx="283" cy="157" r="5" fill="#DCFCE7" opacity="0.85"/><circle cx="318" cy="165" r="18" fill="#84CC16" stroke="#6E5240" stroke-width="4.5"/><circle cx="313" cy="160" r="5" fill="#DCFCE7" opacity="0.85"/><circle cx="342" cy="171" r="18" fill="#84CC16" stroke="#6E5240" stroke-width="4.5"/><circle cx="337" cy="166" r="5" fill="#DCFCE7" opacity="0.85"/><circle cx="278" cy="147" r="18" fill="#84CC16" stroke="#6E5240" stroke-width="4.5"/><circle cx="273" cy="142" r="5" fill="#DCFCE7" opacity="0.85"/><circle cx="308" cy="147" r="18" fill="#84CC16" stroke="#6E5240" stroke-width="4.5"/><circle cx="303" cy="142" r="5" fill="#DCFCE7" opacity="0.85"/>
+  <!-- cute bowl -->
+  <path d="M175 210 C175 292 225 322 300 322 C375 322 425 292 425 210 Z" fill="#FFFFFF" stroke="#6E5240" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M188 238 L412 238" stroke="#93C5FD" stroke-width="10"/>
+  <ellipse cx="300" cy="210" rx="125" ry="20" fill="none" stroke="#6E5240" stroke-width="7"/>
+  <!-- stray cute green peas in front -->
+  <circle cx="152" cy="316" r="15" fill="#84CC16" stroke="#6E5240" stroke-width="4.5"/>
+  <circle cx="148" cy="311" r="4" fill="#DCFCE7"/>
+  <circle cx="186" cy="330" r="13" fill="#65A30D" stroke="#6E5240" stroke-width="4.5"/>
+  <circle cx="182" cy="326" r="3.5" fill="#DCFCE7"/>
+
+</svg>
