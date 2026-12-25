@@ -122,6 +122,10 @@
       var cat = w.week === "12/11 (單複數/食物)" ? "12/11 單複數" : w.week === "12/16 (Phonics)" ? "12/16 Phonics" : w.week;
       var key = String(cat || "") + "::" + String(w.en || "").toLowerCase();
       if (!usedKeys[key] && w.en && w.zh) {
+        var customArt = w.art || w.artType || "2b50";
+        if (String(w.en).trim().toLowerCase() === "desk" && customArt === "1f5a5") {
+          customArt = "./assets/words/desk.jpg";
+        }
         result.push({
           id: w.id || "cust_" + Math.random().toString(36).slice(2, 8),
           week: cat || "12/7",
@@ -130,7 +134,7 @@
           syllables: w.syllables || autoSyl(w.en),
           exEn: w.exEn || ("I can say \"" + w.en + "\"."),
           exZh: w.exZh || ("我會唸「" + w.en + "（" + w.zh + "）」。"),
-          art: w.art || w.artType || "2b50",
+          art: customArt,
           box: typeof w.box === "number" ? Math.max(0, Math.min(5, w.box)) : 0,
           lv5PassCount: typeof w.lv5PassCount === "number" ? w.lv5PassCount : 0,
           lapseCount: typeof w.lapseCount === "number" ? w.lapseCount : 0,

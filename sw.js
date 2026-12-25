@@ -1,4 +1,4 @@
-const CACHE_NAME = "magic-vocab-island-v4";
+const CACHE_NAME = "magic-vocab-island-v5";
 
 const APP_SHELL_URLS = [
   "./",
@@ -7,6 +7,7 @@ const APP_SHELL_URLS = [
   "./css/styles.css",
   "./js/words.js",
   "./js/app.js",
+  "./assets/words/desk.jpg",
   "./icons/icon.svg",
   "./icons/icon-192.png",
   "./icons/icon-512.png"

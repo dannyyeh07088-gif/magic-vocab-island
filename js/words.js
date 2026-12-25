@@ -258,7 +258,7 @@ var RAW_WORDS = [
   ["3/15","cupboard","櫥櫃","cup-board","Cups are in the cupboard.","杯子在櫥櫃裡。","1f5c4"],
 
   // 3/22 (10)
-  ["3/22","desk","書桌","desk","I write at my clean desk.","我在乾淨書桌寫字。","1f5a5"],
+  ["3/22","desk","書桌","desk","I write at my clean desk.","我在乾淨書桌寫字。","./assets/words/desk.jpg"],
   ["3/22","dining room","餐廳","di-ning room","We eat in the dining room.","我們在餐廳吃飯。","1f37d"],
   ["3/22","doll","洋娃娃","doll","Amy hugs her pretty doll.","艾美抱著洋娃娃。","1fa86"],
   ["3/22","door","門","door","Knock on the door first.","進去前先敲門。","1f6aa"],
