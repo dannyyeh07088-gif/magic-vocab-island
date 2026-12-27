@@ -1028,7 +1028,11 @@
       target: matchStr,
       suffix: en.slice(matchIdx + matchStr.length),
       choices: choices,
-      solved: false
+      maxAttempts: 2,
+      wrongCount: 0,
+      wrongChoices: [],
+      solved: false,
+      failed: false
     };
   }
 
@@ -1055,8 +1059,24 @@
     }
 
     var d = state.lv3Data;
+    var locked = d.solved || d.failed;
+    var skipWrap = document.getElementById("lv3-skip-wrap");
+    if (skipWrap) skipWrap.classList.toggle("hidden", locked);
+
+    var heartsBar = document.getElementById("lv3-hearts-bar");
+    if (heartsBar) {
+      var left = Math.max(0, d.maxAttempts - d.wrongCount);
+      var hearts = "";
+      for (var h = 0; h < d.maxAttempts; h++) {
+        hearts += h < left ? "❤️" : "💔";
+      }
+      heartsBar.textContent = d.failed
+        ? hearts + " 機會已用完，請記住正確單字"
+        : hearts + " 剩餘 " + left + " / " + d.maxAttempts + " 次機會";
+    }
+
     var disp = document.getElementById("lv3-word-display");
-    if (d.solved) {
+    if (d.solved || d.failed) {
       disp.innerHTML = esc(d.prefix) + "<span class=\"inline-block bg-emerald-100 text-emerald-700 border-2 border-emerald-500 rounded-xl px-2.5 py-0.5 mx-0.5\">" + esc(d.target) + "</span>" + esc(d.suffix);
     } else {
       disp.innerHTML = esc(d.prefix) + "<span class=\"inline-block bg-purple-100 text-purple-700 border-2 border-dashed border-purple-400 rounded-xl px-3 py-0.5 mx-1\">___</span>" + esc(d.suffix);
@@ -1064,17 +1084,36 @@
 
     var grid = document.getElementById("lv3-choices-grid");
     grid.innerHTML = d.choices.map(function (ch) {
-      return "<button type=\"button\" data-action=\"lv3Pick\" data-chunk=\"" + esc(ch) + "\" " + (d.solved ? "disabled" : "") +
-        " class=\"jelly-btn bg-white hover:bg-purple-50 border-2 border-purple-300 text-purple-900 font-black text-xl py-3.5 rounded-2xl border-b-4 border-purple-400 shadow\">" + esc(ch) + "</button>";
+      var isTarget = ch.toLowerCase() === d.target.toLowerCase();
+      var isWrongPicked = d.wrongChoices.indexOf(ch) !== -1;
+      var cls = "jelly-btn bg-white hover:bg-purple-50 border-2 border-purple-300 text-purple-900 font-black text-xl py-3.5 rounded-2xl border-b-4 border-purple-400 shadow";
+      var disabled = false;
+      if (locked) {
+        disabled = true;
+        if (isTarget) {
+          cls = "jelly-btn bg-emerald-50 border-4 border-emerald-500 text-emerald-800 font-black text-xl py-3.5 rounded-2xl shadow";
+        } else if (isWrongPicked) {
+          cls = "jelly-btn bg-rose-50 border-2 border-rose-300 text-rose-400 font-black text-xl py-3.5 rounded-2xl opacity-65";
+        } else {
+          cls = "jelly-btn bg-slate-100 border-2 border-slate-200 text-slate-400 font-black text-xl py-3.5 rounded-2xl opacity-50";
+        }
+      } else if (isWrongPicked) {
+        disabled = true;
+        cls = "jelly-btn bg-rose-50 border-2 border-rose-300 text-rose-400 font-black text-xl py-3.5 rounded-2xl opacity-65 line-through";
+      }
+      return "<button type=\"button\" data-action=\"lv3Pick\" data-chunk=\"" + esc(ch) + "\" " + (disabled ? "disabled" : "") +
+        " class=\"" + cls + "\">" + esc(ch) + "</button>";
     }).join("");
   }
 
   function handleLv3Pick(chunk) {
     var cur = getCurrentQueueItem();
-    if (!cur || !state.lv3Data || state.lv3Data.solved) return;
+    if (!cur || !state.lv3Data || state.lv3Data.solved || state.lv3Data.failed) return;
     var w = cur.word;
     var d = state.lv3Data;
     var banner = document.getElementById("lv3-result-banner");
+
+    if (d.wrongChoices.indexOf(chunk) !== -1) return;
 
     if (chunk.toLowerCase() === d.target.toLowerCase()) {
       d.solved = true;
@@ -1089,7 +1128,6 @@
       }
       saveState();
       renderLv3ClozeStage(w);
-      document.getElementById("lv3-skip-wrap").classList.add("hidden");
       banner.className = "w-full max-w-xl rounded-2xl p-4 text-center bg-emerald-50 border-2 border-emerald-400 text-emerald-950 space-y-2";
       banner.innerHTML =
         "<div class=\"text-base sm:text-lg font-black text-emerald-700\">🎉 發音挖空過關！" + (wasLapsed ? "（先穩固 Lv.1）" : "晉升 Lv.4（7 天後終極拼字考）") + "</div>" +
@@ -1098,14 +1136,33 @@
       banner.classList.remove("hidden");
     } else {
       playTone("wrong");
+      d.wrongCount++;
+      d.wrongChoices.push(chunk);
       var disp = document.getElementById("lv3-word-display");
       disp.classList.remove("shake-wrong");
       void disp.offsetWidth;
       disp.classList.add("shake-wrong");
-      banner.className = "w-full max-w-xl rounded-2xl p-3 text-center bg-amber-100 border-2 border-amber-300 text-amber-900 text-xs sm:text-sm font-black";
-      banner.textContent = "差一點點！再聽一次發音，想想看哪個字母組合才對喔！";
-      banner.classList.remove("hidden");
-      speak(w.en, 0.72);
+
+      if (d.wrongCount < d.maxAttempts) {
+        renderLv3ClozeStage(w);
+        banner.className = "w-full max-w-xl rounded-2xl p-3 text-center bg-amber-100 border-2 border-amber-300 text-amber-900 text-xs sm:text-sm font-black";
+        banner.textContent = "差一點點！再聽一次發音，想想看哪個字母組合才對喔！（剩餘 " + (d.maxAttempts - d.wrongCount) + " 次機會）";
+        banner.classList.remove("hidden");
+        speak(w.en, 0.72);
+      } else {
+        d.failed = true;
+        applySoftLapse(w);
+        saveState();
+        renderLv3ClozeStage(w);
+        speak(w.en, 0.75);
+        banner.className = "w-full max-w-xl rounded-3xl p-4 text-center bg-rose-50 border-2 border-rose-300 text-rose-950 space-y-2 shadow-md";
+        banner.innerHTML =
+          "<div class=\"text-base sm:text-lg font-black text-rose-700\">💔 錯第二次囉！已軟退回 Lv." + w.box + "，先記住正確的單字：</div>" +
+          "<div class=\"text-lg sm:text-xl font-black text-indigo-800\">" + esc(w.en) + " <span class=\"text-sm text-amber-700\">[" + esc(w.syllables) + "]</span> — " + esc(w.zh) + "</div>" +
+          "<div class=\"text-xs font-bold text-slate-600\">" + esc(w.exEn) + "（" + esc(w.exZh) + "）</div>" +
+          "<button type=\"button\" data-action=\"lv3FailNext\" class=\"jelly-btn bg-rose-500 hover:bg-rose-600 text-white font-black text-sm sm:text-base px-6 py-2.5 rounded-2xl border-b-4 border-rose-700 shadow\">💪 記住了！隔幾題再練一次</button>";
+        banner.classList.remove("hidden");
+      }
     }
   }
 
@@ -1626,6 +1683,13 @@
       state.queue.shift();
       state.roundDone++;
       state.lv3Data = null;
+      renderAll();
+    },
+    lv3FailNext: function () {
+      var c = getCurrentQueueItem();
+      if (c) requeueWithSpacing(c.word.id);
+      state.lv3Data = null;
+      saveState();
       renderAll();
     },
     lv3SoftFail: function () {
