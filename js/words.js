@@ -19,6 +19,7 @@ var CATEGORIES = [
   { id: "12/11 單複數", label: "12/11 單複數", icon: "🧅" },
   { id: "12/16 Phonics", label: "12/16 Phonics", icon: "🔤" },
   { id: "12/25", label: "12/25", icon: "🥪" },
+  { id: "12/30 oo", label: "12/30 oo", icon: "🌙" },
   { id: "12/7", label: "12/7", icon: "📅" },
   { id: "12/14", label: "12/14", icon: "📅" },
   { id: "12/21", label: "12/21", icon: "📅" },
@@ -479,7 +480,19 @@ var RAW_WORDS = [
   ["12/25","eat","吃","eat","Wash your hands before you eat.","吃東西前要洗手。","1f374"],
   ["12/25","hungry","餓的","hun-gry","I am hungry after playing outside.","在外面玩完之後我好餓。","1f924"],
   ["12/25","run","跑","run","I can run very fast.","我可以跑很快。","1f3c3"],
-  ["12/25","pull","拉","pull","Pull the rope with both hands!","用雙手一起拉繩子！","./assets/words/pull.svg"]
+  ["12/25","pull","拉","pull","Pull the rope with both hands!","用雙手一起拉繩子！","./assets/words/pull.svg"],
+
+  // 12/30 oo (10)
+  ["12/30 oo","cook","煮飯 / 廚師","c-oo-k (oo 短音 /ʊ/)","My dad likes to cook yummy soup.","我爸爸喜歡煮好喝的湯。","1f9d1-200d-1f373"],
+  ["12/30 oo","hook","鉤子","h-oo-k (oo 短音 /ʊ/)","Hang your coat on the hook.","把外套掛在鉤子上。","1fa9d"],
+  ["12/30 oo","look","看","l-oo-k (oo 短音 /ʊ/)","Look at the bright rainbow!","看明亮的彩虹！","1f440"],
+  ["12/30 oo","foot","腳","f-oo-t (oo 短音 /ʊ/)","Put a sock on your foot.","把襪子穿在腳上。","1f9b6"],
+  ["12/30 oo","wood","木頭","w-oo-d (oo 短音 /ʊ/)","This chair is made of wood.","這張椅子是用木頭做的。","1fab5"],
+  ["12/30 oo","moon","月亮","m-oo-n (oo 長音 /uː/)","The bright moon shines at night.","明亮的月亮在晚上發光。","1f319"],
+  ["12/30 oo","pool","游泳池","p-oo-l (oo 長音 /uː/)","We swim in the cool pool.","我們在涼涼的游泳池游泳。","./assets/words/pool.svg"],
+  ["12/30 oo","goose","鵝","g-oo-se (oo 長音 /uː/)","A white goose walks by the pond.","一隻白鵝在池塘邊散步。","./assets/words/goose.svg"],
+  ["12/30 oo","spoon","湯匙","sp-oo-n (oo 長音 /uː/)","I eat soup with a spoon.","我用湯匙喝湯。","1f944"],
+  ["12/30 oo","food","食物","f-oo-d (oo 長音 /uː/)","There is yummy food on the table.","桌上有美味食物。","1f371"]
 ];
 
   global.MAGIC_ISLAND_DATA = {

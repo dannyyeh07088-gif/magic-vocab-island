@@ -1,4 +1,4 @@
-const CACHE_NAME = "magic-vocab-island-v7";
+const CACHE_NAME = "magic-vocab-island-v8";
 
 const APP_SHELL_URLS = [
   "./",
@@ -28,6 +28,7 @@ const APP_SHELL_URLS = [
   "./assets/words/fruit.svg",
   "./assets/words/garden.svg",
   "./assets/words/go.svg",
+  "./assets/words/goose.svg",
   "./assets/words/hall.jpg",
   "./assets/words/head.svg",
   "./assets/words/hit.svg",
@@ -43,6 +44,7 @@ const APP_SHELL_URLS = [
   "./assets/words/pea.svg",
   "./assets/words/picture.svg",
   "./assets/words/play.svg",
+  "./assets/words/pool.svg",
   "./assets/words/pull.svg",
   "./assets/words/room.svg",
   "./assets/words/sausage.svg",

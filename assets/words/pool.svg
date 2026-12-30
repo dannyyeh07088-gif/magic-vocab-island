@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <rect width="600" height="400" fill="#E0F2FE"/>
+  <!-- sunny deck tile surround -->
+  <rect x="44" y="128" width="512" height="218" rx="34" fill="#FEF3C7" stroke="#6E5240" stroke-width="7"/>
+  <!-- pool rim -->
+  <rect x="78" y="156" width="444" height="162" rx="26" fill="#FFFFFF" stroke="#6E5240" stroke-width="7"/>
+  <!-- shimmering sky-blue pool water -->
+  <rect x="94" y="172" width="412" height="130" rx="18" fill="#38BDF8" stroke="#0284C7" stroke-width="5"/>
+  <!-- water highlights & gentle ripples -->
+  <path d="M128 214 Q160 202 192 214 T256 214" fill="none" stroke="#BAE6FD" stroke-width="7" stroke-linecap="round"/>
+  <path d="M318 258 Q352 246 386 258 T454 258" fill="none" stroke="#BAE6FD" stroke-width="7" stroke-linecap="round"/>
+  <path d="M174 268 Q204 258 234 268" fill="none" stroke="#E0F2FE" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+  <!-- swim float ring -->
+  <g transform="translate(396, 212)">
+    <ellipse cx="0" cy="4" rx="44" ry="26" fill="#0284C7" opacity="0.25"/>
+    <ellipse cx="0" cy="0" rx="42" ry="24" fill="#FB7185" stroke="#6E5240" stroke-width="5"/>
+    <ellipse cx="0" cy="0" rx="18" ry="9" fill="#38BDF8" stroke="#6E5240" stroke-width="4"/>
+    <line x1="-12" y1="-22" x2="-6" y2="-8" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+    <line x1="12" y1="22" x2="6" y2="8" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <!-- cute metal pool ladder on left edge -->
+  <path d="M138 112 C138 88 164 88 164 112 L164 188" fill="none" stroke="#94A3B8" stroke-width="11" stroke-linecap="round"/>
+  <path d="M138 112 C138 88 164 88 164 112 L164 188" fill="none" stroke="#E2E8F0" stroke-width="5" stroke-linecap="round"/>
+  <path d="M188 112 C188 88 214 88 214 112 L214 188" fill="none" stroke="#94A3B8" stroke-width="11" stroke-linecap="round"/>
+  <path d="M188 112 C188 88 214 88 214 112 L214 188" fill="none" stroke="#E2E8F0" stroke-width="5" stroke-linecap="round"/>
+  <line x1="164" y1="158" x2="214" y2="158" stroke="#CBD5E1" stroke-width="8" stroke-linecap="round"/>
+  <line x1="164" y1="184" x2="214" y2="184" stroke="#CBD5E1" stroke-width="8" stroke-linecap="round"/>
+  <!-- sun peeking in sky -->
+  <circle cx="496" cy="68" r="34" fill="#FDE047" stroke="#F59E0B" stroke-width="5"/>
+  <circle cx="136" cy="68" r="18" fill="#FFFFFF" opacity="0.9"/>
+  <circle cx="162" cy="60" r="22" fill="#FFFFFF" opacity="0.9"/>
+  <circle cx="188" cy="70" r="16" fill="#FFFFFF" opacity="0.9"/>
+</svg>

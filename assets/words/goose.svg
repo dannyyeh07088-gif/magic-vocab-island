@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <rect width="600" height="400" fill="#ECFDF5"/>
+  <!-- soft blue pond patch & grass -->
+  <rect y="286" width="600" height="114" fill="#BBF7D0"/>
+  <ellipse cx="300" cy="336" rx="146" ry="20" fill="#86EFAC"/>
+  <!-- orange webbed feet -->
+  <path d="M268 296 L256 334 L228 338 L266 344 L284 336 Z" fill="#F97316" stroke="#6E5240" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M312 296 L306 336 L282 342 L322 346 L338 336 Z" fill="#F97316" stroke="#6E5240" stroke-width="6" stroke-linejoin="round"/>
+  <!-- tail feathers -->
+  <path d="M372 224 C408 212 436 188 430 166 C408 174 388 184 368 196 Z" fill="#FFFFFF" stroke="#6E5240" stroke-width="7" stroke-linejoin="round"/>
+  <!-- plump white goose body -->
+  <ellipse cx="304" cy="248" rx="94" ry="58" fill="#FFFFFF" stroke="#6E5240" stroke-width="7"/>
+  <!-- long graceful white neck -->
+  <path d="M248 228 C236 186 244 134 252 104 C256 88 286 90 286 108 C286 140 278 186 290 226 Z" fill="#FFFFFF" stroke="#6E5240" stroke-width="7" stroke-linejoin="round"/>
+  <!-- seamless neck-body fill overlay -->
+  <ellipse cx="268" cy="222" rx="22" ry="18" fill="#FFFFFF"/>
+  <!-- folded wing detail -->
+  <path d="M276 238 C306 218 358 222 376 246 C348 272 298 272 276 238 Z" fill="#F1F5F9" stroke="#6E5240" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- round head -->
+  <circle cx="256" cy="98" r="34" fill="#FFFFFF" stroke="#6E5240" stroke-width="7"/>
+  <!-- seamless head-neck fill overlay -->
+  <rect x="252" y="106" width="28" height="24" fill="#FFFFFF"/>
+  <!-- bright orange goose beak (with cute knob) -->
+  <path d="M226 96 L176 108 C170 112 174 122 184 122 L228 118 Z" fill="#FB923C" stroke="#6E5240" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="222" cy="92" r="9" fill="#F97316" stroke="#6E5240" stroke-width="4.5"/>
+  <!-- eye & rosy cheek -->
+  <circle cx="246" cy="92" r="6" fill="#1E293B"/>
+  <circle cx="244" cy="90" r="2" fill="#FFFFFF"/>
+  <ellipse cx="260" cy="108" rx="9" ry="5.5" fill="#FDA4AF" opacity="0.65"/>
+  <!-- cute little grass tufts -->
+  <path d="M124 316 Q118 296 108 292 M124 316 Q130 294 140 290" fill="none" stroke="#22C55E" stroke-width="6" stroke-linecap="round"/>
+  <path d="M468 320 Q462 300 452 296 M468 320 Q474 298 484 294" fill="none" stroke="#22C55E" stroke-width="6" stroke-linecap="round"/>
+</svg>
